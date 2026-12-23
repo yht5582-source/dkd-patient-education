@@ -1008,7 +1008,7 @@
             <text x="6" y="92" font-size="11.5" font-weight="700" fill="#7C3A14">沉默的淨水廠</text>
           </g>
           <!-- Labels Above Water -->
-          <text x="275" y="45" font-size="13" font-weight="800" fill="#A63320">看得見的症狀（多已較晚期）</text>
+          <text x="412" y="45" text-anchor="end" font-size="12.5" font-weight="800" fill="#A63320">看得見的症狀（多已較晚期）</text>
           <text x="275" y="67" font-size="12" fill="#544136">• 腳踝水腫、眼皮浮腫</text>
           <text x="275" y="86" font-size="12" fill="#544136">• 泡泡尿久久不散</text>
           <text x="275" y="105" font-size="12" fill="#544136">• 容易疲倦、貧血喘</text>
@@ -1983,8 +1983,8 @@
       calLow = Math.round(w * 30); calHigh = Math.round(w * 35);
       proLow = Math.round(w * 1.0); proHigh = Math.round(w * 1.2);
       stageLabel = '維持性血液透析（洗腎 HD）';
-      kpTitle = '嚴控高磷・留意水分';
-      kpSub = '磷結合劑務必「隨餐咬碎」服用';
+      kpTitle = kStatus === 'high' ? '限鉀・控磷・留意水分' : '嚴控高磷・留意水分';
+      kpSub = (kStatus === 'high' ? '血鉀偏高：須限制高鉀食物、燙青菜瀝湯，並遵醫囑追蹤血鉀。' : '') + '磷結合劑請隨餐服用，是否咬碎依藥品標示或藥師指示';
       alertType = 'danger';
       alertHtml = '<strong>🔄 重要觀念大翻轉（進入血液透析）：</strong>洗腎過程會流失胺基酸，此時<strong>絕對不能再吃低蛋白飲食！</strong>要立刻切換為<strong>高蛋白飲食（至少一半來自蛋豆魚肉等高生物價蛋白）</strong>，並注意兩次洗腎間體重增加不超過乾體重 5%。';
     } else {
