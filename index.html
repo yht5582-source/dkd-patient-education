@@ -1,0 +1,2185 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>糖尿病腎病變 (DKD) 互動式病人衛教演講｜從病因、診斷、治療到預後</title>
+<style>
+  :root {
+    --bg-page: #FDFBF7;
+    --bg-soft: #F7F2E9;
+    --bg-card: #FFFFFF;
+    --primary: #C86A14;
+    --primary-light: #FEF3E2;
+    --primary-dark: #9A4E0B;
+    --coral: #D95D48;
+    --coral-light: #FDECE8;
+    --sage: #3D7A5A;
+    --sage-light: #E8F5EE;
+    --amber: #D97706;
+    --amber-light: #FEF3C7;
+    --ochre: #8C6239;
+    --text-main: #2D2522;
+    --text-muted: #665851;
+    --border: #E8DDD0;
+    --shadow: 0 8px 24px rgba(85, 58, 35, 0.08);
+    --radius: 18px;
+    --font-scale: 1;
+  }
+
+  * { box-sizing: border-box; }
+
+  html {
+    font-size: calc(16px * var(--font-scale));
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    font-family: "PingFang TC", "Microsoft JhengHei", "Heiti TC", "Noto Sans TC", system-ui, -apple-system, sans-serif;
+    background: var(--bg-page);
+    color: var(--text-main);
+    line-height: 1.65;
+    padding-bottom: 4rem;
+  }
+
+  /* Top Sticky Presentation Bar */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(253, 251, 247, 0.96);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 4px 14px rgba(60, 40, 20, 0.05);
+  }
+
+  .topbar-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0.7rem 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-weight: 800;
+    color: var(--primary-dark);
+    font-size: 1.05rem;
+  }
+
+  .brand-badge {
+    background: var(--primary);
+    color: #fff;
+    padding: 0.2rem 0.55rem;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    letter-spacing: 0.03em;
+  }
+
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .ctrl-btn {
+    border: 1px solid var(--border);
+    background: var(--bg-card);
+    color: var(--text-main);
+    padding: 0.35rem 0.7rem;
+    border-radius: 10px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    font-family: inherit;
+  }
+
+  .ctrl-btn:hover {
+    border-color: var(--primary);
+    background: var(--primary-light);
+    color: var(--primary-dark);
+  }
+
+  .ctrl-btn.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+
+  .ctrl-btn.print-btn {
+    background: var(--sage);
+    color: #fff;
+    border-color: var(--sage);
+  }
+
+  .ctrl-btn.print-btn:hover {
+    background: #2f6247;
+    color: #fff;
+  }
+
+  /* Timer Bar */
+  .timer-drawer {
+    background: var(--bg-soft);
+    border-top: 1px solid var(--border);
+    padding: 0.65rem 1rem;
+    display: none;
+  }
+  .timer-drawer.open { display: block; }
+  .timer-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.8rem;
+  }
+  .timer-display {
+    font-size: 1.35rem;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    color: var(--primary-dark);
+    min-width: 110px;
+  }
+  .timer-progress-wrap {
+    flex: 1;
+    min-width: 180px;
+    height: 10px;
+    background: #E5D9C9;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .timer-progress-bar {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--sage), var(--amber), var(--coral));
+    transition: width 0.5s linear;
+  }
+  .timer-cue {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--ochre);
+  }
+
+  /* Chapter Tabs */
+  .nav-tabs {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0.55rem 1rem 0.7rem;
+    display: flex;
+    gap: 0.45rem;
+    overflow-x: auto;
+    scrollbar-width: thin;
+  }
+
+  .tab-btn {
+    flex: 1 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    padding: 0.6rem 0.9rem;
+    border-radius: 12px;
+    border: 1.5px solid var(--border);
+    background: var(--bg-card);
+    color: var(--text-muted);
+    font-weight: 700;
+    font-size: 0.92rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-family: inherit;
+    white-space: nowrap;
+  }
+
+  .tab-btn:hover {
+    border-color: var(--primary);
+    color: var(--primary-dark);
+  }
+
+  .tab-btn.active {
+    background: linear-gradient(135deg, #D97706, #C86A14);
+    color: #fff;
+    border-color: transparent;
+    box-shadow: 0 4px 12px rgba(200, 106, 20, 0.28);
+  }
+
+  .tab-time {
+    font-size: 0.74rem;
+    opacity: 0.85;
+    font-weight: 500;
+  }
+
+  /* Main Container */
+  .container {
+    max-width: 1180px;
+    margin: 1.4rem auto 0;
+    padding: 0 1rem;
+  }
+
+  .section {
+    display: none;
+    animation: fadeIn 0.3s ease;
+  }
+  .section.active {
+    display: block;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Cards & Layout */
+  .hero-banner {
+    background: linear-gradient(135deg, #FFF7EB 0%, #FBEBD5 100%);
+    border: 1.5px solid #EFD7B8;
+    border-radius: var(--radius);
+    padding: 1.6rem 1.8rem;
+    margin-bottom: 1.4rem;
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    gap: 1.5rem;
+    align-items: center;
+    box-shadow: var(--shadow);
+  }
+
+  .hero-tag {
+    display: inline-block;
+    background: var(--primary);
+    color: #fff;
+    padding: 0.22rem 0.75rem;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    margin-bottom: 0.6rem;
+  }
+
+  h1, h2, h3, h4 {
+    margin-top: 0;
+    line-height: 1.3;
+    color: var(--text-main);
+  }
+
+  .hero-banner h1 {
+    font-size: 1.85rem;
+    margin-bottom: 0.65rem;
+    color: #3D2414;
+  }
+
+  .lead {
+    font-size: 1.05rem;
+    color: #544136;
+    margin: 0 0 1rem;
+  }
+
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.4rem 1.5rem;
+    box-shadow: var(--shadow);
+    margin-bottom: 1.3rem;
+  }
+
+  .card-title {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--primary-dark);
+    margin-bottom: 0.85rem;
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.2rem;
+  }
+
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.1rem;
+  }
+
+  .grid-4 {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.9rem;
+  }
+
+  /* Quote / Callout */
+  .callout {
+    border-left: 5px solid var(--primary);
+    background: var(--primary-light);
+    padding: 1rem 1.2rem;
+    border-radius: 0 12px 12px 0;
+    margin: 1rem 0;
+  }
+  .callout.danger {
+    border-left-color: var(--coral);
+    background: var(--coral-light);
+  }
+  .callout.safe {
+    border-left-color: var(--sage);
+    background: var(--sage-light);
+  }
+  .callout strong { color: #3D2414; }
+
+  /* Flip Cards for Myths */
+  .flip-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .flip-card {
+    background: transparent;
+    min-height: 230px;
+    perspective: 1000px;
+    cursor: pointer;
+  }
+
+  .flip-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    min-height: 230px;
+    transition: transform 0.55s cubic-bezier(.22,.61,.36,1);
+    transform-style: preserve-3d;
+  }
+
+  .flip-card.flipped .flip-inner {
+    transform: rotateY(180deg);
+  }
+
+  .flip-face {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    border-radius: 16px;
+    padding: 1.2rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border: 1.5px solid var(--border);
+    box-shadow: var(--shadow);
+  }
+
+  .flip-front {
+    background: linear-gradient(160deg, #FFFDF9, #F9EFE2);
+  }
+
+  .flip-back {
+    background: linear-gradient(160deg, #F0FAF4, #E3F3EA);
+    border-color: #B4DCC4;
+    transform: rotateY(180deg);
+  }
+
+  .myth-badge {
+    display: inline-block;
+    padding: 0.2rem 0.65rem;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 800;
+    width: fit-content;
+  }
+  .myth-q { background: var(--coral-light); color: #A63320; }
+  .myth-a { background: var(--sage); color: #fff; }
+
+  .flip-hint {
+    font-size: 0.82rem;
+    color: var(--primary);
+    font-weight: 700;
+    text-align: right;
+  }
+
+  /* Interactive Nephron Stage Selector */
+  .stage-btn-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    margin-bottom: 1rem;
+  }
+
+  .stage-btn {
+    flex: 1 1 180px;
+    padding: 0.75rem 0.9rem;
+    border-radius: 12px;
+    border: 1.5px solid var(--border);
+    background: var(--bg-soft);
+    color: var(--text-main);
+    font-weight: 700;
+    font-size: 0.92rem;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.2s;
+    font-family: inherit;
+  }
+
+  .stage-btn small {
+    display: block;
+    font-weight: 500;
+    color: var(--text-muted);
+    font-size: 0.78rem;
+    margin-top: 0.15rem;
+  }
+
+  .stage-btn.active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(200, 106, 20, 0.25);
+  }
+  .stage-btn.active small { color: #FFF3E0; }
+
+  .nephron-stage-layout {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    gap: 1.3rem;
+    align-items: center;
+  }
+
+  .svg-frame {
+    background: #FFFDF9;
+    border: 1.5px solid var(--border);
+    border-radius: 16px;
+    padding: 0.75rem;
+    overflow: hidden;
+  }
+
+  .svg-frame svg {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  /* Landmine cards */
+  .mine-card {
+    background: #FFF9F7;
+    border: 1.5px solid #F3CFC7;
+    border-radius: 14px;
+    padding: 1.1rem;
+  }
+  .mine-card h4 {
+    color: #A63320;
+    margin-bottom: 0.45rem;
+    font-size: 1.05rem;
+  }
+
+  /* Sliders & Inputs */
+  .input-group {
+    margin-bottom: 1rem;
+  }
+  .input-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 0.35rem;
+    font-weight: 700;
+  }
+  .val-pill {
+    background: var(--primary-light);
+    color: var(--primary-dark);
+    padding: 0.15rem 0.65rem;
+    border-radius: 999px;
+    font-size: 1.05rem;
+    font-weight: 800;
+  }
+
+  input[type="range"] {
+    width: 100%;
+    accent-color: var(--primary);
+    height: 8px;
+    cursor: pointer;
+  }
+
+  .num-input, select, .text-input {
+    width: 100%;
+    padding: 0.55rem 0.75rem;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    font-size: 0.98rem;
+    font-family: inherit;
+    background: #fff;
+    color: var(--text-main);
+  }
+  .num-input:focus, select:focus, .text-input:focus {
+    outline: none;
+    border-color: var(--primary);
+  }
+
+  .preset-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-bottom: 1rem;
+  }
+  .preset-chip {
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 0.32rem 0.75rem;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--ochre);
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .preset-chip:hover {
+    background: var(--primary-light);
+    border-color: var(--primary);
+    color: var(--primary-dark);
+  }
+
+  /* KDIGO Heatmap Table */
+  .kdigo-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 4px;
+    text-align: center;
+    font-size: 0.86rem;
+  }
+  .kdigo-table th {
+    background: var(--bg-soft);
+    color: var(--text-main);
+    padding: 0.5rem 0.35rem;
+    border-radius: 8px;
+    font-weight: 700;
+  }
+  .kdigo-table td {
+    padding: 0.55rem 0.35rem;
+    border-radius: 8px;
+    font-weight: 700;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .risk-low { background: #D7F0DF; color: #1F5736; }
+  .risk-mod { background: #FEF0B8; color: #7C5200; }
+  .risk-high { background: #FCD5B5; color: #8A3D07; }
+  .risk-vhigh { background: #F7B7AC; color: #7F1D1D; }
+  .kdigo-cell.current {
+    outline: 3.5px solid #2D2522;
+    transform: scale(1.06);
+    box-shadow: 0 4px 14px rgba(0,0,0,0.22);
+    position: relative;
+    z-index: 2;
+  }
+
+  /* Four Pillars Interactive */
+  .pillar-btn {
+    border: 2px solid var(--border);
+    background: linear-gradient(180deg, #FFFDF9, #F9EFE2);
+    border-radius: 16px;
+    padding: 1.05rem 0.85rem;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: inherit;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .pillar-btn:hover {
+    transform: translateY(-3px);
+    border-color: var(--primary);
+  }
+  .pillar-btn.active {
+    background: linear-gradient(180deg, #FFF4E4, #FDE2BD);
+    border-color: var(--primary);
+    box-shadow: 0 6px 16px rgba(200, 106, 20, 0.2);
+  }
+  .pillar-num {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    font-size: 0.95rem;
+  }
+  .pillar-name {
+    font-weight: 800;
+    font-size: 1rem;
+    color: var(--text-main);
+  }
+  .pillar-sub {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+  .pillar-detail {
+    background: #FFFDF9;
+    border: 1.5px solid #EBD7BE;
+    border-radius: 14px;
+    padding: 1.25rem;
+    margin-top: 1rem;
+  }
+
+  /* Traffic light food cards */
+  .traffic-card {
+    border-radius: 14px;
+    padding: 1rem 1.1rem;
+    border: 1.5px solid;
+  }
+  .tl-green { background: #F0FAF4; border-color: #B6DEC6; }
+  .tl-yellow { background: #FFFBEB; border-color: #F4DA8E; }
+  .tl-red { background: #FDF2F0; border-color: #F2BEB5; }
+  .traffic-card h4 { margin-bottom: 0.5rem; }
+  .traffic-card ul { margin: 0; padding-left: 1.2rem; }
+  .traffic-card li { margin-bottom: 0.3rem; }
+
+  /* Nutrition result boxes */
+  .nutri-metric {
+    background: var(--bg-soft);
+    border-radius: 12px;
+    padding: 0.85rem 1rem;
+    border: 1px solid var(--border);
+  }
+  .nutri-metric .lbl { font-size: 0.82rem; color: var(--text-muted); font-weight: 600; }
+  .nutri-metric .val { font-size: 1.35rem; font-weight: 800; color: var(--primary-dark); margin: 0.15rem 0; }
+  .nutri-metric .sub { font-size: 0.82rem; color: var(--text-main); }
+
+  /* Prognosis toggles */
+  .toggle-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+  .toggle-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.65rem;
+    padding: 0.7rem 0.9rem;
+    border-radius: 12px;
+    border: 1.5px solid var(--border);
+    background: var(--bg-soft);
+    cursor: pointer;
+    transition: all 0.18s;
+  }
+  .toggle-item:has(input:checked) {
+    background: var(--sage-light);
+    border-color: var(--sage);
+  }
+  .toggle-item input {
+    margin-top: 0.25rem;
+    width: 18px;
+    height: 18px;
+    accent-color: var(--sage);
+    cursor: pointer;
+  }
+
+  /* Action Checklist */
+  .check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.7rem;
+    padding: 0.75rem 0.9rem;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: #FFFDF9;
+    margin-bottom: 0.6rem;
+    cursor: pointer;
+  }
+  .check-item input {
+    width: 20px;
+    height: 20px;
+    margin-top: 0.15rem;
+    accent-color: var(--primary);
+  }
+  .check-item.done {
+    background: var(--sage-light);
+    border-color: #B4DCC4;
+    text-decoration: line-through;
+    color: var(--text-muted);
+  }
+
+  /* Chapter footer navigation */
+  .chapter-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+  }
+  .nav-step-btn {
+    padding: 0.65rem 1.25rem;
+    border-radius: 12px;
+    border: 1.5px solid var(--primary);
+    background: var(--primary);
+    color: #fff;
+    font-weight: 700;
+    font-size: 0.95rem;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .nav-step-btn.secondary {
+    background: var(--bg-card);
+    color: var(--primary-dark);
+  }
+  .nav-step-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  /* Printable A4 Handout Sheet (visible in Ch5 preview & formatted for A4 print) */
+  .handout-box {
+    border: 2px dashed var(--primary);
+    border-radius: 16px;
+    padding: 1.3rem 1.5rem;
+    background: #FFFDF9;
+  }
+
+  .print-only-header { display: none; }
+
+  @media (max-width: 900px) {
+    .hero-banner, .nephron-stage-layout, .grid-2, .grid-3, .flip-grid {
+      grid-template-columns: 1fr;
+    }
+    .grid-4 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media print {
+    @page { size: A4 portrait; margin: 12mm; }
+    body { background: #fff; padding: 0; font-size: 11pt; }
+    .topbar, .chapter-nav, .no-print, .section:not(#sec-5) { display: none !important; }
+    #sec-5 { display: block !important; }
+    #sec-5 > .card:not(.print-target) { display: none !important; }
+    .print-target {
+      box-shadow: none !important;
+      border: none !important;
+      padding: 0 !important;
+      margin: 0 !important;
+    }
+    .handout-box {
+      border: 1.5px solid #9A4E0B;
+      padding: 12px 16px;
+    }
+    .print-only-header { display: block; margin-bottom: 10px; }
+  }
+
+  /* Mobile & iOS Safari Touch Compatibility Fixes */
+  button, .ctrl-btn, .tab-btn, .stage-btn, .preset-chip, .pillar-btn,
+  .flip-card, .toggle-item, .check-item, .nav-step-btn, input[type="range"] {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: rgba(200, 106, 20, 0.16);
+  }
+
+  /* Larger thumb-friendly range sliders for touchscreens */
+  input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 10px;
+    border-radius: 999px;
+    background: #E8DDD0;
+    margin: 0.45rem 0;
+  }
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--primary);
+    border: 3px solid #fff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+    cursor: pointer;
+  }
+  input[type="range"]::-moz-range-thumb {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--primary);
+    border: 3px solid #fff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+    cursor: pointer;
+  }
+
+  /* iOS WebKit 3D Flip Card fixes + robust fallback */
+  .flip-inner {
+    -webkit-transform-style: preserve-3d;
+    transform-style: preserve-3d;
+  }
+  .flip-face {
+    top: 0; right: 0; bottom: 0; left: 0;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+  }
+  .flip-back {
+    -webkit-transform: rotateY(180deg);
+    transform: rotateY(180deg);
+    pointer-events: none;
+  }
+  .flip-card.flipped .flip-inner {
+    -webkit-transform: rotateY(180deg);
+    transform: rotateY(180deg);
+  }
+  .flip-card.flipped .flip-front {
+    pointer-events: none;
+  }
+  .flip-card.flipped .flip-back {
+    pointer-events: auto;
+  }
+
+  /* Fallback checked state for older iOS Safari (<15.4) without :has() */
+  .toggle-item.checked {
+    background: var(--sage-light);
+    border-color: var(--sage);
+  }
+
+  /* Compact non-blocking mobile header & horizontal scroll momentum */
+  .nav-tabs {
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Fallback warning banner shown only when JS is disabled (e.g., iOS Quick Look / LINE preview) */
+  .js-warning {
+    max-width: 1180px;
+    margin: 0.75rem auto 0;
+    padding: 0.75rem 1rem;
+    background: #FDECE8;
+    border: 2px solid #D95D48;
+    border-radius: 12px;
+    color: #7F1D1D;
+    font-weight: 700;
+    font-size: 0.92rem;
+  }
+
+  @media (max-width: 720px) {
+    .topbar {
+      position: static;
+    }
+    .topbar-inner {
+      padding: 0.55rem 0.75rem;
+      gap: 0.45rem;
+    }
+    .brand {
+      font-size: 0.95rem;
+    }
+    .controls {
+      gap: 0.35rem;
+    }
+    .ctrl-btn {
+      padding: 0.32rem 0.55rem;
+      font-size: 0.8rem;
+    }
+    .nav-tabs {
+      padding: 0.4rem 0.75rem 0.55rem;
+    }
+    .tab-btn {
+      padding: 0.55rem 0.75rem;
+      font-size: 0.88rem;
+    }
+    .hero-banner {
+      padding: 1.15rem 1rem;
+    }
+    .hero-banner h1 {
+      font-size: 1.45rem;
+    }
+    .card {
+      padding: 1rem;
+    }
+    .flip-card, .flip-inner {
+      min-height: 210px;
+    }
+  }
+
+</style>
+</head>
+<body>
+
+<header class="topbar no-print">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span class="brand-badge">20 分鐘衛教</span>
+      <span>糖尿病腎病變 (DKD) 互動圖文演講</span>
+    </div>
+    <div class="controls">
+      <button class="ctrl-btn active" id="font-sm" onclick="setFontScale(1, this)">標準字</button>
+      <button class="ctrl-btn" id="font-md" onclick="setFontScale(1.12, this)">放大</button>
+      <button class="ctrl-btn" id="font-lg" onclick="setFontScale(1.24, this)">特大字</button>
+      <button class="ctrl-btn" onclick="toggleTimerDrawer()">⏱️ 20分鐘計時器</button>
+      <button class="ctrl-btn print-btn" onclick="printHandout()">🖨️ 列印 A4 衛教單</button>
+    </div>
+  </div>
+
+  <div class="timer-drawer" id="timerDrawer">
+    <div class="timer-inner">
+      <div class="timer-display" id="timerDisplay">20:00</div>
+      <div class="timer-progress-wrap">
+        <div class="timer-progress-bar" id="timerBar"></div>
+      </div>
+      <div class="timer-cue" id="timerCue">建議進度：01 開場破冰（0–2 分）</div>
+      <div style="display:flex;gap:0.4rem;">
+        <button class="ctrl-btn active" id="timerStartBtn" onclick="toggleTimer()">開始計時</button>
+        <button class="ctrl-btn" onclick="resetTimer()">重設</button>
+      </div>
+    </div>
+  </div>
+
+  <nav class="nav-tabs" aria-label="演講章節導覽">
+    <button class="tab-btn active" data-sec="1" onclick="goToSection(1)">
+      <span>01 開場破冰</span><span class="tab-time">0–2分</span>
+    </button>
+    <button class="tab-btn" data-sec="2" onclick="goToSection(2)">
+      <span>02 病因機轉</span><span class="tab-time">2–6分</span>
+    </button>
+    <button class="tab-btn" data-sec="3" onclick="goToSection(3)">
+      <span>03 診斷分期</span><span class="tab-time">6–10分</span>
+    </button>
+    <button class="tab-btn" data-sec="4" onclick="goToSection(4)">
+      <span>04 完整治療</span><span class="tab-time">10–16分</span>
+    </button>
+    <button class="tab-btn" data-sec="5" onclick="goToSection(5)">
+      <span>05 預後與行動</span><span class="tab-time">16–20分</span>
+    </button>
+  </nav>
+</header>
+
+<main class="container">
+
+  <div id="jsCheckBanner" class="js-warning no-print">
+  ⚠️ 目前的檢視方式停用了網頁互動功能（JavaScript），因此按鈕、分頁與滑桿會沒反應。
+  <br>常見原因：直接從 <strong>iPhone「檔案」App（快速檢視）、LINE 或 Email 預覽</strong>開啟本機 HTML 檔。
+  <br>✅ 解決方法：請上傳至 <strong>GitHub Pages / Netlify</strong> 產生 <code>https://</code> 網址後，再用 <strong>Safari 或 Chrome</strong> 開啟；或改用電腦瀏覽器雙擊開啟。
+</div>
+
+
+  <!-- ==================== SECTION 1: 開場破冰 ==================== -->
+  <section id="sec-1" class="section active">
+    <div class="hero-banner">
+      <div>
+        <span class="hero-tag">第 1 站｜開場破冰（約 2 分鐘）</span>
+        <h1>血糖管好，腎臟就一定安全嗎？</h1>
+        <p class="lead">
+          腎臟是身體裡最安靜、最任勞任怨的<strong>「24 小時淨水廠」</strong>。
+          每天幫我們過濾約 180 公升血液，但就算功能悄悄掉了一半以上，也常常<strong>不痛不癢、毫無感覺</strong>。
+        </p>
+        <div class="callout">
+          <strong>🎤 現場舉手互動：</strong><br>
+          1. 覺得「腰痠背痛才代表腎臟壞掉」的，請舉手？<br>
+          2. 最近一次抽血，有同時看過「<strong>尿蛋白</strong>」報告的，請舉手？
+        </div>
+      </div>
+
+      <!-- Iceberg & Friendly Kidney SVG -->
+      <div class="svg-frame" style="background:#FFFBF4;">
+        <svg viewBox="0 0 420 290" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="腎臟病冰山示意圖">
+          <defs>
+            <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#FFF5E4"/>
+              <stop offset="100%" stop-color="#FDE8C8"/>
+            </linearGradient>
+            <linearGradient id="seaGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#E7D8C9"/>
+              <stop offset="100%" stop-color="#C8AE98"/>
+            </linearGradient>
+          </defs>
+          <rect x="0" y="0" width="420" height="115" fill="url(#skyGrad)"/>
+          <rect x="0" y="115" width="420" height="175" fill="url(#seaGrad)"/>
+          <!-- Waterline -->
+          <path d="M0 115 Q35 108 70 115 T140 115 T210 115 T280 115 T350 115 T420 115" fill="none" stroke="#9A4E0B" stroke-width="2.5" stroke-dasharray="6 4"/>
+          <!-- Iceberg Top -->
+          <polygon points="155,115 210,32 265,115" fill="#FFFFFF" stroke="#D97706" stroke-width="2"/>
+          <!-- Iceberg Bottom -->
+          <polygon points="155,115 95,215 165,268 275,262 325,198 265,115" fill="#F5E6D3" stroke="#9A4E0B" stroke-width="2"/>
+          <!-- Cute Kidney Mascot at top-left -->
+          <g transform="translate(22,18)">
+            <path d="M32 10 C12 10 4 28 8 48 C12 66 26 76 38 72 C46 70 46 56 40 48 C35 42 36 36 42 32 C49 27 46 10 32 10 Z" fill="#D95D48" stroke="#8C2F1E" stroke-width="2.2"/>
+            <circle cx="22" cy="36" r="2.8" fill="#2D2522"/>
+            <circle cx="32" cy="36" r="2.8" fill="#2D2522"/>
+            <path d="M23 45 Q27 50 32 45" fill="none" stroke="#2D2522" stroke-width="2" stroke-linecap="round"/>
+            <text x="6" y="92" font-size="11.5" font-weight="700" fill="#7C3A14">沉默的淨水廠</text>
+          </g>
+          <!-- Labels Above Water -->
+          <text x="275" y="45" font-size="13" font-weight="800" fill="#A63320">看得見的症狀（多已較晚期）</text>
+          <text x="275" y="67" font-size="12" fill="#544136">• 腳踝水腫、眼皮浮腫</text>
+          <text x="275" y="86" font-size="12" fill="#544136">• 泡泡尿久久不散</text>
+          <text x="275" y="105" font-size="12" fill="#544136">• 容易疲倦、貧血喘</text>
+          <!-- Labels Below Water -->
+          <text x="210" y="150" text-anchor="middle" font-size="13.5" font-weight="800" fill="#3D2414">水面下看不見的早期變化（黃金介入期）</text>
+          <text x="210" y="176" text-anchor="middle" font-size="12.5" fill="#4A3528">• 腎絲球過度過濾（超速運轉、水壓飆高）</text>
+          <text x="210" y="199" text-anchor="middle" font-size="12.5" fill="#4A3528">• 微量白蛋白悄悄漏出（只有驗尿才抓得到）</text>
+          <text x="210" y="222" text-anchor="middle" font-size="12.5" fill="#4A3528">• 血管泡在糖水與高血壓中慢性發炎</text>
+          <rect x="122" y="238" width="176" height="24" rx="12" fill="#3D7A5A"/>
+          <text x="210" y="254" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF">定期抽血＋驗尿＝提早救援</text>
+        </svg>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">🃏 診間三大迷思翻牌卡（點擊卡片翻面看解答）</div>
+      <div class="flip-grid">
+        <div class="flip-card" role="button" tabindex="0" onclick="this.classList.toggle('flipped')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.classList.toggle('flipped');}">
+          <div class="flip-inner">
+            <div class="flip-face flip-front">
+              <span class="myth-badge myth-q">迷思 1</span>
+              <h3 style="font-size:1.15rem;margin:0.6rem 0;">「我腰都不會痛，精神也很好，腎臟一定沒問題？」</h3>
+              <span class="flip-hint">👆 點擊翻開真相</span>
+            </div>
+            <div class="flip-face flip-back">
+              <span class="myth-badge myth-a">真相揭曉</span>
+              <p style="margin:0.5rem 0;font-size:0.95rem;">
+                腎臟內部幾乎沒有痛覺神經！<strong>糖尿病腎病變早期完全不會腰痛</strong>。等到出現腳腫、倦怠、食慾差，常常已經進展到第 4～5 期。只有定期「抽血驗 eGFR ＋ 驗尿白蛋白」才看得到。
+              </p>
+              <span class="flip-hint" style="color:var(--sage);">🔄 點擊翻回</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="flip-card" role="button" tabindex="0" onclick="this.classList.toggle('flipped')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.classList.toggle('flipped');}">
+          <div class="flip-inner">
+            <div class="flip-face flip-front">
+              <span class="myth-badge myth-q">迷思 2</span>
+              <h3 style="font-size:1.15rem;margin:0.6rem 0;">「聽鄰居說西藥吃太多會傷腎、害人洗腎，自己減藥比較安全？」</h3>
+              <span class="flip-hint">👆 點擊翻開真相</span>
+            </div>
+            <div class="flip-face flip-back">
+              <span class="myth-badge myth-a">真相揭曉</span>
+              <p style="margin:0.5rem 0;font-size:0.95rem;">
+                <strong>剛好相反！</strong>醫師開的控糖、降血壓與護腎藥是幫腎臟<strong>「戴安全帽」</strong>。真正把人推向洗腎的，反而是亂停藥讓血糖血壓飆高，或是長期亂吃止痛藥與來路不明偏方！
+              </p>
+              <span class="flip-hint" style="color:var(--sage);">🔄 點擊翻回</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="flip-card" role="button" tabindex="0" onclick="this.classList.toggle('flipped')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.classList.toggle('flipped');}">
+          <div class="flip-inner">
+            <div class="flip-face flip-front">
+              <span class="myth-badge myth-q">迷思 3</span>
+              <h3 style="font-size:1.15rem;margin:0.6rem 0;">「尿尿有很多泡泡，是不是代表腎臟已經破洞漏蛋白了？」</h3>
+              <span class="flip-hint">👆 點擊翻開真相</span>
+            </div>
+            <div class="flip-face flip-back">
+              <span class="myth-badge myth-a">真相揭曉</span>
+              <p style="margin:0.5rem 0;font-size:0.95rem;">
+                不一定！水柱衝力大、晨尿濃縮或馬桶清潔劑都會起泡。如果<strong>靜置 5–10 分鐘仍像啤酒泡沫密集不散</strong>確實要警覺，但肉眼不準，<strong>直接驗一次尿液白蛋白 (UACR) 最安心</strong>。
+              </p>
+              <span class="flip-hint" style="color:var(--sage);">🔄 點擊翻回</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="chapter-nav">
+      <button class="nav-step-btn secondary" disabled>← 上一章</button>
+      <span style="color:var(--text-muted);font-size:0.9rem;">小提示：按鍵盤 ← / → 可快速換章節</span>
+      <button class="nav-step-btn" onclick="goToSection(2)">下一章：02 病因機轉 →</button>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 2: 病因機轉 ==================== -->
+  <section id="sec-2" class="section">
+    <div class="card">
+      <div class="card-title">🔬 病因與機轉：糖尿病是怎麼悄悄傷腎的？（互動式腎元模型）</div>
+      <p style="margin-top:0;color:var(--text-muted);">
+        請依序點擊下方 4 個階段，帶病友看懂<strong>「為什麼糖尿病早期抽血數字很漂亮，其實腎臟正在過勞？」</strong>以及藥物怎麼幫忙減壓。
+      </p>
+
+      <div class="stage-btn-group">
+        <button class="stage-btn active" onclick="setNephronStage(0, this)">
+          1. 正常健康腎臟
+          <small>水壓平穩・濾網完好</small>
+        </button>
+        <button class="stage-btn" onclick="setNephronStage(1, this)">
+          2. 早期過度過濾假象
+          <small>煞車失靈・eGFR 假性衝高</small>
+        </button>
+        <button class="stage-btn" onclick="setNephronStage(2, this)">
+          3. 濾網破損漏蛋白
+          <small>長期高壓・發炎與纖維化</small>
+        </button>
+        <button class="stage-btn" onclick="setNephronStage(3, this)">
+          4. 護腎藥物減壓救援
+          <small>SGLT2i 踩煞車 + RASi 放水閥</small>
+        </button>
+      </div>
+
+      <div class="nephron-stage-layout">
+        <!-- High-detail Interactive SVG Nephron -->
+        <div class="svg-frame">
+          <svg id="nephronSvg" viewBox="0 0 560 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="腎絲球與腎小管互動機轉圖">
+            <rect width="560" height="360" fill="#FFFDF9" rx="12"/>
+
+            <!-- Bowman's Capsule -->
+            <path d="M165 65 C105 65 82 115 82 165 C82 225 118 262 178 262 L245 262 L245 286 L295 286 L295 240 L205 240 C150 240 112 208 112 165 C112 122 142 92 178 92" fill="#FDF3E3" stroke="#C89F72" stroke-width="3"/>
+
+            <!-- Proximal & Distal Tubule Loop -->
+            <path d="M295 262 C365 262 390 295 435 295 C495 295 512 248 512 200 C512 148 485 118 430 118 C378 118 358 148 318 148" fill="none" stroke="#DFC4A2" stroke-width="26" stroke-linecap="round"/>
+            <path d="M295 262 C365 262 390 295 435 295 C495 295 512 248 512 200 C512 148 485 118 430 118 C378 118 358 148 318 148" fill="none" stroke="#FFF9EE" stroke-width="18" stroke-linecap="round"/>
+
+            <!-- Afferent Arteriole (入球小動脈) -->
+            <path id="afferentPath" d="M20 112 L150 112" stroke="#D95D48" stroke-width="14" stroke-linecap="round" style="transition:all 0.4s;"/>
+            <!-- Efferent Arteriole (出球小動脈) -->
+            <path id="efferentPath" d="M242 182 L355 182" stroke="#B84434" stroke-width="10" stroke-linecap="round" style="transition:all 0.4s;"/>
+
+            <!-- Glomerular Capillary Tuft (腎絲球濾網) -->
+            <g id="glomGroup">
+              <circle id="glomBg" cx="195" cy="162" r="54" fill="#FBE4DF" stroke="#D95D48" stroke-width="3" style="transition:all 0.4s;"/>
+              <path d="M150 118 C178 122 165 152 195 148 C225 144 218 122 232 142 C244 162 220 175 198 174 C172 172 162 195 190 202 C218 208 235 190 242 182" fill="none" stroke="#C94533" stroke-width="6.5" stroke-linecap="round"/>
+              <!-- Filter pores indicator -->
+              <g id="filterCracks" opacity="0" style="transition:opacity 0.4s;">
+                <line x1="168" y1="205" x2="178" y2="220" stroke="#7F1D1D" stroke-width="3"/>
+                <line x1="202" y1="208" x2="205" y2="224" stroke="#7F1D1D" stroke-width="3"/>
+                <line x1="226" y1="198" x2="236" y2="212" stroke="#7F1D1D" stroke-width="3"/>
+              </g>
+            </g>
+
+            <!-- Macula Densa (緻密斑感測站) -->
+            <rect id="maculaBox" x="275" y="132" width="54" height="28" rx="8" fill="#3D7A5A" stroke="#25523A" stroke-width="2" style="transition:all 0.4s;"/>
+            <text x="302" y="150" text-anchor="middle" font-size="10.5" font-weight="800" fill="#FFFFFF">緻密斑</text>
+
+            <!-- Feedback signal arrow from Macula Densa to Afferent Arteriole -->
+            <path id="feedbackArrow" d="M285 130 Q220 75 115 100" fill="none" stroke="#3D7A5A" stroke-width="2.8" stroke-dasharray="5 4" style="transition:all 0.4s;"/>
+            <text id="feedbackLabel" x="208" y="80" text-anchor="middle" font-size="11.5" font-weight="800" fill="#25523A">煞車訊號正常</text>
+
+            <!-- SGLT2 Reabsorption Zone (近端小管) -->
+            <rect x="332" y="255" width="98" height="30" rx="8" fill="#FEF3C7" stroke="#D97706" stroke-width="1.8"/>
+            <text id="sglt2Label" x="381" y="274" text-anchor="middle" font-size="11" font-weight="800" fill="#92400E">近端小管 SGLT2</text>
+
+            <!-- Albumin Leakage Particles (白蛋白漏出顆粒) -->
+            <g id="albuminDots" opacity="0" style="transition:opacity 0.4s;">
+              <circle cx="176" cy="235" r="5" fill="#D97706"/>
+              <circle cx="204" cy="246" r="5.5" fill="#D97706"/>
+              <circle cx="238" cy="252" r="5" fill="#D97706"/>
+              <circle cx="272" cy="264" r="5" fill="#D97706"/>
+              <circle cx="445" cy="288" r="5" fill="#D97706"/>
+              <circle cx="496" cy="222" r="5" fill="#D97706"/>
+              <text x="450" y="325" text-anchor="middle" font-size="11.5" font-weight="800" fill="#B45309">蛋白尿漏出 (UACR ↑)</text>
+            </g>
+
+            <!-- Sugar excretion indicator (for SGLT2i stage) -->
+            <g id="sugarOut" opacity="0" style="transition:opacity 0.4s;">
+              <rect x="405" y="135" width="132" height="44" rx="10" fill="#E8F5EE" stroke="#3D7A5A" stroke-width="1.8"/>
+              <text x="471" y="154" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1F5736">SGLT2i 排糖排鹽</text>
+              <text x="471" y="171" text-anchor="middle" font-size="10.5" fill="#25523A">鹽分回到緻密斑→重啟煞車</text>
+            </g>
+
+            <!-- Pressure Meter Badge -->
+            <g transform="translate(18, 22)">
+              <rect id="pressureBadgeBg" x="0" y="0" width="166" height="46" rx="10" fill="#E8F5EE" stroke="#3D7A5A" stroke-width="1.8"/>
+              <text x="12" y="19" font-size="10.5" font-weight="700" fill="#544136">腎絲球內部水壓</text>
+              <text id="pressureBadgeVal" x="12" y="38" font-size="14" font-weight="800" fill="#1F5736">平穩正常（約 50 mmHg）</text>
+            </g>
+
+            <!-- Static Anatomy Labels -->
+            <text x="72" y="99" text-anchor="middle" font-size="11.5" font-weight="800" fill="#9E2A1C">入球小動脈 (進水管)</text>
+            <text x="315" y="203" text-anchor="middle" font-size="11.5" font-weight="800" fill="#8C2F1E">出球小動脈 (出水管)</text>
+            <text x="195" y="166" text-anchor="middle" font-size="12" font-weight="800" fill="#6E1E14">腎絲球濾網</text>
+            <text x="462" y="106" text-anchor="middle" font-size="11.5" font-weight="700" fill="#665851">遠端小管→形成尿液</text>
+          </svg>
+        </div>
+
+        <!-- Stage Explanation Box -->
+        <div id="nephronDescBox" class="card" style="margin-bottom:0;background:#FFFBF4;border-color:#EBD7BE;">
+          <!-- Filled dynamically by JS -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Three Hidden Landmines -->
+    <div class="card">
+      <div class="card-title">💣 台灣診間最常見的「三大傷腎地雷」</div>
+      <div class="grid-3">
+        <div class="mine-card">
+          <h4>1. 高血糖 ＋ 高血壓雙重夾擊</h4>
+          <p style="margin:0;font-size:0.94rem;">
+            高血糖就像把微血管泡在濃糖水裡慢慢發炎硬化；高血壓則是把水龍頭開到最大直接沖擊濾網。<strong>兩者只要有一個失控，腎功能就會加速往下掉。</strong>
+          </p>
+        </div>
+        <div class="mine-card">
+          <h4>2. 隱形殺手：消炎止痛藥 (NSAIDs)</h4>
+          <p style="margin:0;font-size:0.94rem;">
+            藥局自購的止痛成藥、治頭痛/關節痠痛藥、甚至<strong>長期大面積貼含消炎藥的痠痛貼布</strong>，都可能讓入球小動脈收縮、造成急性或慢性傷腎。痠痛請先問醫師較安全的止痛方式。
+          </p>
+        </div>
+        <div class="mine-card">
+          <h4>3. 來路不明偏方、藥膳與濃湯</h4>
+          <p style="margin:0;font-size:0.94rem;">
+            「顧筋骨、補腎、降血糖」的不明草藥丸或高濃湯補品，常含重金屬、高鉀磷或馬兜鈴酸風險。<strong>吃任何保健品前，先拍照帶藥盒來給醫療團隊確認！</strong>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="chapter-nav">
+      <button class="nav-step-btn secondary" onclick="goToSection(1)">← 01 開場破冰</button>
+      <button class="nav-step-btn" onclick="goToSection(3)">下一章：03 診斷分期 →</button>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 3: 診斷分期 ==================== -->
+  <section id="sec-3" class="section">
+    <div class="card">
+      <div class="card-title">📊 診斷與分期：每個人都要看懂的「兩張腎臟成績單」</div>
+      <p style="margin-top:0;color:var(--text-muted);">
+        光看抽血 eGFR 就像開車只看時速表，<strong>一定要同時看尿液白蛋白 (UACR)</strong>，才知道引擎有沒有漏油！請拖動滑桿或點擊下方真實情境案例試算：
+      </p>
+
+      <div class="preset-row">
+        <span style="font-size:0.85rem;font-weight:700;color:var(--text-muted);align-self:center;">快速套用案例：</span>
+        <button class="preset-chip" onclick="applyDiagPreset(135, 18)">⚡ 案例A：早期超速假象 (eGFR 135, UACR 18)</button>
+        <button class="preset-chip" onclick="applyDiagPreset(68, 125)">🟡 案例B：黃金逆轉期 (eGFR 68, UACR 125)</button>
+        <button class="preset-chip" onclick="applyDiagPreset(38, 460)">🔴 案例C：積極護腎期 (eGFR 38, UACR 460)</button>
+        <button class="preset-chip" onclick="applyDiagPreset(92, 12)">🟢 重設：健康正常</button>
+      </div>
+
+      <div class="grid-2">
+        <!-- Left: Controls & Visual Gauges -->
+        <div>
+          <div class="input-group">
+            <div class="input-header">
+              <label for="egfrSlider">1️⃣ 抽血：腎絲球過濾率 eGFR（淨水廠剩餘馬力）</label>
+              <span class="val-pill"><span id="egfrValText">68</span> mL/min</span>
+            </div>
+            <input type="range" id="egfrSlider" min="5" max="150" value="68" oninput="updateDiagnosis()" onchange="updateDiagnosis()">
+            <div style="display:flex;justify-content:space-between;font-size:0.78rem;color:var(--text-muted);">
+              <span>5 (極重度)</span><span>30</span><span>60</span><span>90</span><span>125+ (注意超速)</span>
+            </div>
+          </div>
+
+          <div class="input-group">
+            <div class="input-header">
+              <label for="uacrSlider">2️⃣ 驗尿：尿白蛋白/肌酸酐比值 UACR（濾網漏蛋量）</label>
+              <span class="val-pill"><span id="uacrValText">125</span> mg/g</span>
+            </div>
+            <input type="range" id="uacrSlider" min="0" max="1000" step="5" value="125" oninput="updateDiagnosis()" onchange="updateDiagnosis()">
+            <div style="display:flex;justify-content:space-between;font-size:0.78rem;color:var(--text-muted);">
+              <span>0 (A1 正常 &lt;30)</span><span>30–300 (A2 輕微漏蛋)</span><span>&gt;300 (A3 明顯蛋白尿)</span>
+            </div>
+          </div>
+
+          <!-- Dual Visual Gauges SVG -->
+          <div class="grid-2" style="gap:0.8rem;margin-top:0.8rem;">
+            <div class="svg-frame" style="text-align:center;">
+              <div style="font-weight:800;font-size:0.9rem;color:var(--primary-dark);margin-bottom:0.2rem;">eGFR 淨水廠馬力表</div>
+              <svg viewBox="0 0 220 135" xmlns="http://www.w3.org/2000/svg">
+                <path d="M25 115 A85 85 0 0 1 195 115" fill="none" stroke="#EFE6DA" stroke-width="18" stroke-linecap="round"/>
+                <!-- Colored segments -->
+                <path d="M25 115 A85 85 0 0 1 65 44" fill="none" stroke="#E06D53" stroke-width="18" stroke-linecap="round"/>
+                <path d="M65 44 A85 85 0 0 1 110 30" fill="none" stroke="#F59E0B" stroke-width="18"/>
+                <path d="M110 30 A85 85 0 0 1 172 58" fill="none" stroke="#3D7A5A" stroke-width="18"/>
+                <path d="M172 58 A85 85 0 0 1 195 115" fill="none" stroke="#D97706" stroke-width="18" stroke-linecap="round"/>
+                <!-- Needle -->
+                <g id="egfrNeedle" transform="rotate(0, 110, 115)">
+                  <line x1="110" y1="115" x2="110" y2="42" stroke="#2D2522" stroke-width="4" stroke-linecap="round"/>
+                  <circle cx="110" cy="115" r="8" fill="#2D2522"/>
+                </g>
+                <text id="egfrStageSvg" x="110" y="96" text-anchor="middle" font-size="14" font-weight="800" fill="#2D2522">G2 期</text>
+              </svg>
+            </div>
+
+            <div class="svg-frame" style="text-align:center;">
+              <div style="font-weight:800;font-size:0.9rem;color:var(--primary-dark);margin-bottom:0.2rem;">UACR 濾網漏蛋實況</div>
+              <svg viewBox="0 0 220 135" xmlns="http://www.w3.org/2000/svg">
+                <rect x="20" y="15" width="180" height="36" rx="8" fill="#FBE4DF"/>
+                <text x="110" y="37" text-anchor="middle" font-size="11.5" font-weight="700" fill="#8C2F1E">血液中的白蛋白（應留住）</text>
+                <!-- Mesh line -->
+                <line id="meshLine" x1="20" y1="62" x2="200" y2="62" stroke="#3D7A5A" stroke-width="6" stroke-dasharray="14 3"/>
+                <rect x="20" y="72" width="180" height="50" rx="8" fill="#FEF9EC"/>
+                <g id="uacrLeakGroup"></g>
+                <text id="uacrStageSvg" x="110" y="114" text-anchor="middle" font-size="12" font-weight="800" fill="#9A4E0B">A2 輕微漏蛋</text>
+              </svg>
+            </div>
+          </div>
+
+          <div id="diagAlertBox" class="callout" style="margin-top:0.9rem;"></div>
+        </div>
+
+        <!-- Right: KDIGO Risk Matrix -->
+        <div>
+          <h4 style="margin-bottom:0.5rem;color:var(--primary-dark);">KDIGO 國際腎臟病風險熱圖（即時標記目前位置）</h4>
+          <table class="kdigo-table" aria-label="KDIGO 慢性腎臟病風險分級表">
+            <thead>
+              <tr>
+                <th>eGFR 分期</th>
+                <th>A1 正常<br><small>&lt;30 mg/g</small></th>
+                <th>A2 微量<br><small>30–300</small></th>
+                <th>A3 明顯<br><small>&gt;300</small></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th>G1 (≥90)</th>
+                <td class="kdigo-cell risk-low" data-g="G1" data-a="A1">低風險<br><small>每年1次</small></td>
+                <td class="kdigo-cell risk-mod" data-g="G1" data-a="A2">中風險<br><small>每年1次</small></td>
+                <td class="kdigo-cell risk-high" data-g="G1" data-a="A3">高風險<br><small>每年2次</small></td>
+              </tr>
+              <tr>
+                <th>G2 (60–89)</th>
+                <td class="kdigo-cell risk-low" data-g="G2" data-a="A1">低風險<br><small>每年1次</small></td>
+                <td class="kdigo-cell risk-mod" data-g="G2" data-a="A2">中風險<br><small>每年1次</small></td>
+                <td class="kdigo-cell risk-high" data-g="G2" data-a="A3">高風險<br><small>每年2次</small></td>
+              </tr>
+              <tr>
+                <th>G3a (45–59)</th>
+                <td class="kdigo-cell risk-mod" data-g="G3a" data-a="A1">中風險<br><small>每年1次</small></td>
+                <td class="kdigo-cell risk-high" data-g="G3a" data-a="A2">高風險<br><small>每年2次</small></td>
+                <td class="kdigo-cell risk-vhigh" data-g="G3a" data-a="A3">極高風險<br><small>每年3次</small></td>
+              </tr>
+              <tr>
+                <th>G3b (30–44)</th>
+                <td class="kdigo-cell risk-high" data-g="G3b" data-a="A1">高風險<br><small>每年2次</small></td>
+                <td class="kdigo-cell risk-vhigh" data-g="G3b" data-a="A2">極高風險<br><small>每年3次</small></td>
+                <td class="kdigo-cell risk-vhigh" data-g="G3b" data-a="A3">極高風險<br><small>每年3次</small></td>
+              </tr>
+              <tr>
+                <th>G4 (15–29)</th>
+                <td class="kdigo-cell risk-vhigh" data-g="G4" data-a="A1">極高風險<br><small>每年3次</small></td>
+                <td class="kdigo-cell risk-vhigh" data-g="G4" data-a="A2">極高風險<br><small>每年3次</small></td>
+                <td class="kdigo-cell risk-vhigh" data-g="G4" data-a="A3">極高風險<br><small>每年4+次</small></td>
+              </tr>
+              <tr>
+                <th>G5 (&lt;15)</th>
+                <td class="kdigo-cell risk-vhigh" data-g="G5" data-a="A1">極高風險<br><small>密切追蹤</small></td>
+                <td class="kdigo-cell risk-vhigh" data-g="G5" data-a="A2">極高風險<br><small>密切追蹤</small></td>
+                <td class="kdigo-cell risk-vhigh" data-g="G5" data-a="A3">極高風險<br><small>密切追蹤</small></td>
+              </tr>
+            </tbody>
+          </table>
+          <p style="font-size:0.84rem;color:var(--text-muted);margin-top:0.65rem;">
+            📌 <strong>衛教重點：</strong>糖尿病患建議<strong>每年至少驗一次 eGFR 與 UACR</strong>；若已進入中～極高風險區，則依醫師建議縮短至每 3–6 個月追蹤，且可善用手機「健保快易通 APP」把數字存下來對照！
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="chapter-nav">
+      <button class="nav-step-btn secondary" onclick="goToSection(2)">← 02 病因機轉</button>
+      <button class="nav-step-btn" onclick="goToSection(4)">下一章：04 完整治療 →</button>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 4: 完整治療 ==================== -->
+  <section id="sec-4" class="section">
+    <!-- Part A: Four Pillars of Medical Therapy -->
+    <div class="card">
+      <div class="card-title">🏛️ 現代護腎「四大支柱」：把藥吃對，少走十年彎路</div>
+      <p style="margin-top:0;color:var(--text-muted);">
+        過去治療糖尿病腎病變常覺得只能「慢慢等」，現在醫學已進入多管齊下的護腎時代！點擊四根支柱了解各自扮演的角色：
+      </p>
+
+      <div class="grid-4">
+        <button class="pillar-btn active" onclick="selectPillar(0, this)">
+          <span class="pillar-num">1</span>
+          <span class="pillar-name">穩固地基</span>
+          <span class="pillar-sub">控糖・控壓・控血脂</span>
+        </button>
+        <button class="pillar-btn" onclick="selectPillar(1, this)">
+          <span class="pillar-num">2</span>
+          <span class="pillar-name">血管減壓藥</span>
+          <span class="pillar-sub">RAS 抑制劑 (ACEi/ARB)</span>
+        </button>
+        <button class="pillar-btn" onclick="selectPillar(2, this)">
+          <span class="pillar-num">3</span>
+          <span class="pillar-name">排糖護腎藥</span>
+          <span class="pillar-sub">SGLT2 抑制劑</span>
+        </button>
+        <button class="pillar-btn" onclick="selectPillar(3, this)">
+          <span class="pillar-num">4</span>
+          <span class="pillar-name">進階防護網</span>
+          <span class="pillar-sub">新型 nsMRA / GLP-1 RA</span>
+        </button>
+      </div>
+
+      <div id="pillarDetailBox" class="pillar-detail"></div>
+
+      <div class="callout danger" style="margin-bottom:0;">
+        <strong>🤒 重要用藥安全：記住「生病日規則 (Sick Day Rules)」！</strong><br>
+        如果遇到<strong>發燒、嚴重腹瀉、劇烈嘔吐、吃不下飯或明顯脫水</strong>時，切勿硬撐！請主動聯絡診所／醫院確認是否需要<strong>暫停排糖藥 (SGLT2i)、部分血壓藥、利尿劑或 Metformin</strong>，等進食喝水恢復正常再依醫囑吃回來，可避免急性腎損傷或酮酸中毒風險。
+      </div>
+    </div>
+
+    <!-- Part B: Taiwan Table Nutrition Interactive Calculator -->
+    <div class="card">
+      <div class="card-title">🥢 吃對護腎不焦慮：台灣餐桌個人化營養試算</div>
+      <p style="margin-top:0;color:var(--text-muted);">
+        飲食不是「什麼都不能吃」，而是<strong>「不同腎臟階段，吃法大不同」</strong>。輸入理想體重（或乾體重）與階段，立即換算每日目標：
+      </p>
+
+      <div class="grid-3" style="margin-bottom:1rem;">
+        <div>
+          <label for="nutriWeight" style="font-weight:700;display:block;margin-bottom:0.3rem;">理想體重 / 乾體重 (kg)</label>
+          <input type="number" id="nutriWeight" class="num-input" value="60" min="30" max="140" oninput="updateNutrition()" onchange="updateNutrition()">
+          <small style="color:var(--text-muted);">若有水腫請以乾體重估算</small>
+        </div>
+        <div>
+          <label for="nutriStage" style="font-weight:700;display:block;margin-bottom:0.3rem;">目前腎臟病程階段</label>
+          <select id="nutriStage" onchange="updateNutrition()">
+            <option value="early">早期 CKD 1–2 期（未洗腎）</option>
+            <option value="late" selected>中晚期 CKD 3–5 期（未洗腎）</option>
+            <option value="hd">維持性血液透析（洗腎 HD）</option>
+            <option value="pd">腹膜透析（洗肚子 PD）</option>
+          </select>
+        </div>
+        <div>
+          <label for="nutriK" style="font-weight:700;display:block;margin-bottom:0.3rem;">最近抽血「血鉀」狀況</label>
+          <select id="nutriK" onchange="updateNutrition()">
+            <option value="normal" selected>血鉀正常（無須過度禁菜）</option>
+            <option value="high">醫師提醒血鉀偏高（需限鉀）</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid-4" style="margin-bottom:1rem;">
+        <div class="nutri-metric">
+          <div class="lbl">每日建議總熱量</div>
+          <div class="val" id="resCal">1,800 kcal</div>
+          <div class="sub" id="resCalSub">30 kcal/kg（吃夠才不會肌少症）</div>
+        </div>
+        <div class="nutri-metric">
+          <div class="lbl">每日蛋白質目標</div>
+          <div class="val" id="resPro">36–48 g</div>
+          <div class="sub" id="resProSub">約 5–6.5 份蛋豆魚肉</div>
+        </div>
+        <div class="nutri-metric">
+          <div class="lbl">鈉鹽控制上限</div>
+          <div class="val" id="resNa">&lt; 5–6 g 鹽</div>
+          <div class="sub">約 2,000–2,300 mg 鈉（少湯少醬）</div>
+        </div>
+        <div class="nutri-metric">
+          <div class="lbl">鉀與磷重點</div>
+          <div class="val" id="resKP" style="font-size:1.1rem;">控磷 800–1000 mg</div>
+          <div class="sub" id="resKPSub">原型食物優先・看抽血限鉀</div>
+        </div>
+      </div>
+
+      <div id="nutriStageAlert" class="callout"></div>
+
+      <!-- Taiwan Table Traffic Light -->
+      <div class="grid-3" style="margin-top:1rem;">
+        <div class="traffic-card tl-green">
+          <h4 style="color:#1F5736;">🟢 綠燈：天天放心選</h4>
+          <ul>
+            <li><strong>天然原型蛋白質：</strong>豆腐、蒸魚、去皮雞肉、雞蛋（依階段控份量）。</li>
+            <li><strong>清淡少油烹調：</strong>清蒸、水煮、涼拌，改用蔥薑蒜、洋蔥、檸檬提味。</li>
+            <li><strong>蔬菜水果：</strong>血鉀正常者天天適量吃，穩糖又補纖維。</li>
+          </ul>
+        </div>
+        <div class="traffic-card tl-yellow">
+          <h4 style="color:#854D0E;">🟡 黃燈：減量與看抽血</h4>
+          <ul>
+            <li><strong>湯品與滷汁：</strong>貢丸湯只吃料不喝光、便當白飯<strong>不淋滷汁</strong>。</li>
+            <li><strong>血鉀偏高時：</strong>青菜先<strong>川燙 3 分鐘瀝掉菜湯</strong>再拌油；忌用「低鈉鹽」（含高鉀）。</li>
+            <li><strong>全穀與堅果：</strong>中晚期需與營養師確認磷含量與份量。</li>
+          </ul>
+        </div>
+        <div class="traffic-card tl-red">
+          <h4 style="color:#991B1B;">🔴 紅燈：腎友地雷少碰</h4>
+          <ul>
+            <li><strong>絕對禁止：楊桃</strong>（含神經毒素，腎友食用恐引發打嗝、意識混亂）。</li>
+            <li><strong>隱形高磷加工品：</strong>香腸、火鍋料、泡麵、奶精飲料、可樂汽水（無機磷吸收率近 100%）。</li>
+            <li><strong>濃湯藥膳與沾醬：</strong>雞精、大骨湯、沙茶醬、辣椒醬、醃漬醬菜。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="chapter-nav">
+      <button class="nav-step-btn secondary" onclick="goToSection(3)">← 03 診斷分期</button>
+      <button class="nav-step-btn" onclick="goToSection(5)">下一章：05 預後與行動 →</button>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 5: 預後與行動 ==================== -->
+  <section id="sec-5" class="section">
+    <!-- Interactive 10-Year Trajectory Simulator -->
+    <div class="card">
+      <div class="card-title">📈 預後模擬：現在開始護腎，10 年後會差多少？</div>
+      <p style="margin-top:0;color:var(--text-muted);">
+        腎臟保護是一場馬拉松。請勾選右側不同的護腎策略，直接觀察<strong>未來 10 年 eGFR 變化趨勢（衛教示意模型）</strong>：
+      </p>
+
+      <div class="grid-2" style="align-items:center;">
+        <div class="svg-frame">
+          <svg id="progChart" viewBox="0 0 500 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="10年腎功能變化模擬折線圖"></svg>
+        </div>
+
+        <div>
+          <div class="input-group">
+            <div class="input-header">
+              <label for="startEgfrSlider">設定目前起始 eGFR：</label>
+              <span class="val-pill"><span id="startEgfrVal">60</span> mL/min</span>
+            </div>
+            <input type="range" id="startEgfrSlider" min="25" max="95" value="60" oninput="updatePrognosisChart()" onchange="updatePrognosisChart()">
+          </div>
+
+          <div class="toggle-list">
+            <label class="toggle-item">
+              <input type="checkbox" id="chkBase" checked onchange="syncToggleClasses();updatePrognosisChart()">
+              <div>
+                <strong>1. 控糖 ＋ 控血壓基本盤（戒菸、避開止痛藥）</strong>
+                <div style="font-size:0.84rem;color:var(--text-muted);">先把加速傷腎的火勢撲滅，減緩約 2.2 mL/min/年衰退</div>
+              </div>
+            </label>
+            <label class="toggle-item">
+              <input type="checkbox" id="chkMeds" checked onchange="syncToggleClasses();updatePrognosisChart()">
+              <div>
+                <strong>2. 加上現代護腎藥物（RASi ＋ SGLT2i ± 進階防護）</strong>
+                <div style="font-size:0.84rem;color:var(--text-muted);">降低腎絲球內壓與蛋白尿，再減緩約 2.0 mL/min/年衰退</div>
+              </div>
+            </label>
+            <label class="toggle-item">
+              <input type="checkbox" id="chkDiet" checked onchange="syncToggleClasses();updatePrognosisChart()">
+              <div>
+                <strong>3. 落實少鹽少湯 ＋ 營養師個人化飲食</strong>
+                <div style="font-size:0.84rem;color:var(--text-muted);">減輕腎臟代謝與水分負荷，再減緩約 0.9 mL/min/年衰退</div>
+              </div>
+            </label>
+          </div>
+
+          <div id="progSummaryBox" class="callout safe" style="margin-top:0.9rem;margin-bottom:0;"></div>
+        </div>
+      </div>
+      <p style="font-size:0.8rem;color:var(--text-muted);margin:0.75rem 0 0;">
+        ※ 此圖表為臨床衛教示意模型（參考未治療與積極整合治療之常見年均衰退斜率差異），實際病程因個人血糖、血壓、蛋白尿程度與共病而異，請以主治醫師評估為準。
+      </p>
+    </div>
+
+    <!-- Take-Home Action Plan & Printable A4 Handout -->
+    <div class="card print-target">
+      <div class="print-only-header">
+        <div style="display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #C86A14;padding-bottom:6px;">
+          <div>
+            <h2 style="margin:0;color:#9A4E0B;">糖尿病腎病變 (DKD) 個人護腎行動單</h2>
+            <div style="font-size:0.9rem;color:#544136;" id="printClinicDisplay">糖尿病暨腎臟病共同照護團隊衛教專用</div>
+          </div>
+          <div style="font-size:0.85rem;color:#544136;">列印日期：<span id="printDate"></span></div>
+        </div>
+      </div>
+
+      <div class="card-title no-print">✅ 演講收尾：帶回家立刻做的 3 件事 ＋ A4 個人衛教行動單</div>
+
+      <div class="grid-2 no-print" style="margin-bottom:1rem;">
+        <div>
+          <label for="clinicNameInput" style="font-weight:700;display:block;margin-bottom:0.3rem;">選填：醫院／診所與衛教室聯絡電話（會顯示在列印單上）</label>
+          <input type="text" id="clinicNameInput" class="text-input" placeholder="例如：OO醫院 腎臟科與營養室衛教團隊 (04-XXXX-XXXX)" oninput="syncHandout()">
+        </div>
+        <div>
+          <label for="nextVisitInput" style="font-weight:700;display:block;margin-bottom:0.3rem;">選填：下次回診／營養諮詢日期</label>
+          <input type="text" id="nextVisitInput" class="text-input" placeholder="例如：2027 年 1 月 15 日（記得驗尿白蛋白）" oninput="syncHandout()">
+        </div>
+      </div>
+
+      <div class="handout-box">
+        <div class="grid-2" style="margin-bottom:1rem;">
+          <div style="background:#FFF7EB;padding:0.9rem 1rem;border-radius:12px;border:1px solid #EBD7BE;">
+            <h4 style="margin-bottom:0.4rem;color:var(--primary-dark);">📋 我的兩大腎臟成績單（自動帶入第 3 章數據）</h4>
+            <div style="font-size:0.95rem;">
+              • 抽血 eGFR：<strong id="hoEgfr">68 mL/min</strong>（<span id="hoG">G2 期</span>）<br>
+              • 驗尿 UACR：<strong id="hoUacr">125 mg/g</strong>（<span id="hoA">A2 輕微漏蛋</span>）<br>
+              • 風險分級：<strong id="hoRisk">中風險</strong>
+            </div>
+          </div>
+          <div style="background:#F0FAF4;padding:0.9rem 1rem;border-radius:12px;border:1px solid #B6DEC6;">
+            <h4 style="margin-bottom:0.4rem;color:#1F5736;">🥢 我的餐桌每日目標（自動帶入第 4 章試算）</h4>
+            <div style="font-size:0.95rem;">
+              • 適用階段：<strong id="hoStage">中晚期 CKD 3–5 期（未洗腎）</strong><br>
+              • 熱量 / 蛋白質：<strong id="hoCalPro">1,800 kcal ／ 36–48 g</strong><br>
+              • 控鹽與提醒：<strong id="hoSalt">食鹽 &lt; 5–6g・少湯不淋滷汁・忌楊桃</strong>
+            </div>
+          </div>
+        </div>
+
+        <h4 style="color:var(--primary-dark);margin-bottom:0.6rem;">🎯 回家立刻開始的 3 個護腎行動（可勾選檢核）</h4>
+        <label class="check-item">
+          <input type="checkbox" onchange="this.closest('.check-item').classList.toggle('done', this.checked)">
+          <div><strong>行動 1｜看懂數字：</strong>下次回診主動問醫師：「我最近的 <strong>eGFR</strong> 和 <strong>尿白蛋白 (UACR)</strong> 是多少？」並記錄下來。</div>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" onchange="this.closest('.check-item').classList.toggle('done', this.checked)">
+          <div><strong>行動 2｜核對用藥：</strong>按時服藥不擅自停藥（記住生病日規則）；把家裡的止痛藥、痠痛貼布與保健品拍照帶回診核對。</div>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" onchange="this.closest('.check-item').classList.toggle('done', this.checked)">
+          <div><strong>行動 3｜餐桌減法：</strong>從今天晚餐開始<strong>「少喝半碗湯、便當不淋滷汁、少吃加工火鍋料」</strong>，並預約一次營養師個別諮詢。</div>
+        </label>
+
+        <div style="margin-top:0.8rem;padding-top:0.7rem;border-top:1px dashed var(--border);display:flex;justify-content:space-between;flex-wrap:wrap;gap:0.5rem;font-size:0.88rem;color:var(--text-muted);">
+          <span>下次回診備忘：<strong id="hoNextVisit" style="color:var(--text-main);">（未填寫，回診記得驗抽血＋驗尿）</strong></span>
+          <span>⚠️ 若出現發燒、劇吐腹瀉脫水，請先聯繫醫療團隊確認用藥。</span>
+        </div>
+      </div>
+
+      <div class="no-print" style="text-align:center;margin-top:1.1rem;">
+        <button class="nav-step-btn" style="background:var(--sage);border-color:var(--sage);" onclick="printHandout()">
+          🖨️ 一鍵列印 / 另存 A4 個人護腎行動單 (PDF)
+        </button>
+      </div>
+    </div>
+
+    <div class="chapter-nav">
+      <button class="nav-step-btn secondary" onclick="goToSection(4)">← 04 完整治療</button>
+      <button class="nav-step-btn secondary" onclick="goToSection(1)">🔄 回到第 1 站開場</button>
+    </div>
+  </section>
+
+</main>
+
+<script>
+  // ==================== Navigation & Presentation Tools ====================
+  let currentSec = 1;
+  const totalSec = 5;
+
+  function goToSection(n) {
+    if (n < 1 || n > totalSec) return;
+    currentSec = n;
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.getElementById('sec-' + n).classList.add('active');
+    document.querySelectorAll('.tab-btn').forEach(b => {
+      b.classList.toggle('active', Number(b.dataset.sec) === n);
+    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (['INPUT', 'SELECT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+    if (e.key === 'ArrowRight') goToSection(currentSec + 1);
+    if (e.key === 'ArrowLeft') goToSection(currentSec - 1);
+  });
+
+  function setFontScale(scale, btn) {
+    document.documentElement.style.setProperty('--font-scale', scale);
+    ['font-sm', 'font-md', 'font-lg'].forEach(id => document.getElementById(id).classList.remove('active'));
+    btn.classList.add('active');
+  }
+
+  // ==================== 20-Minute Speaker Timer ====================
+  let totalSeconds = 20 * 60;
+  let remainSeconds = totalSeconds;
+  let timerInterval = null;
+
+  function toggleTimerDrawer() {
+    document.getElementById('timerDrawer').classList.toggle('open');
+  }
+
+  function updateTimerUI() {
+    const mins = Math.floor(remainSeconds / 60);
+    const secs = remainSeconds % 60;
+    document.getElementById('timerDisplay').textContent =
+      String(mins).padStart(2, '0') + ':' + String(secs).padStart(2, '0');
+    const elapsed = totalSeconds - remainSeconds;
+    const pct = Math.min(100, (elapsed / totalSeconds) * 100);
+    document.getElementById('timerBar').style.width = pct + '%';
+
+    const elapsedMin = elapsed / 60;
+    let cue = '建議進度：01 開場破冰（0–2 分）';
+    if (elapsedMin >= 16) cue = '建議進度：05 預後與行動＋現場 Q&A（16–20 分）';
+    else if (elapsedMin >= 10) cue = '建議進度：04 完整治療與飲食試算（10–16 分）';
+    else if (elapsedMin >= 6) cue = '建議進度：03 診斷分期與 KDIGO 熱圖（6–10 分）';
+    else if (elapsedMin >= 2) cue = '建議進度：02 病因機轉與三大地雷（2–6 分）';
+    if (remainSeconds === 0) cue = '⏰ 20 分鐘演講時間到！進入總結與 Q&A';
+    document.getElementById('timerCue').textContent = cue;
+  }
+
+  function toggleTimer() {
+    const btn = document.getElementById('timerStartBtn');
+    if (timerInterval) {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      btn.textContent = '繼續計時';
+    } else {
+      btn.textContent = '暫停';
+      timerInterval = setInterval(() => {
+        if (remainSeconds > 0) {
+          remainSeconds--;
+          updateTimerUI();
+        } else {
+          clearInterval(timerInterval);
+          timerInterval = null;
+          btn.textContent = '已完成';
+        }
+      }, 1000);
+    }
+  }
+
+  function resetTimer() {
+    if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+    remainSeconds = totalSeconds;
+    document.getElementById('timerStartBtn').textContent = '開始計時';
+    updateTimerUI();
+  }
+
+  // ==================== Section 2: Interactive Nephron Model ====================
+  const nephronStages = [
+    {
+      title: '1. 正常健康腎臟：壓力平衡、濾網完好',
+      badge: '平穩正常（約 50 mmHg）',
+      badgeBg: '#E8F5EE', badgeStroke: '#3D7A5A', badgeColor: '#1F5736',
+      affWidth: 14, effWidth: 10, glomFill: '#FBE4DF', glomStroke: '#D95D48',
+      maculaFill: '#3D7A5A', fbStroke: '#3D7A5A', fbText: '煞車訊號正常',
+      sglt2Text: '近端小管 SGLT2', cracks: 0, albumin: 0, sugarOut: 0,
+      desc: `
+        <h3 style="color:#1F5736;margin-bottom:0.5rem;">✅ 正常運作的淨水廠</h3>
+        <p style="margin-top:0;">血液從<strong>入球小動脈（進水管）</strong>進入腎絲球，經過細密濾網過濾廢物後，乾淨血液由<strong>出球小動脈（出水管）</strong>流出。</p>
+        <ul style="padding-left:1.2rem;margin-bottom:0;">
+          <li><strong>緻密斑感測站：</strong>偵測管內鹽分濃度，精準控制進水管口徑，維持穩定水壓。</li>
+          <li><strong>濾網完好無缺：</strong>重要營養素（白蛋白）全部留在體內，不會漏進尿液。</li>
+        </ul>`
+    },
+    {
+      title: '2. 糖尿病早期：過度過濾假象（超速趕工）',
+      badge: '⚠️ 壓力飆高（超速運轉）',
+      badgeBg: '#FEF3C7', badgeStroke: '#D97706', badgeColor: '#92400E',
+      affWidth: 23, effWidth: 9, glomFill: '#FCD6B5', glomStroke: '#D97706',
+      maculaFill: '#D97706', fbStroke: '#DC2626', fbText: '誤判缺鹽→放開煞車！',
+      sglt2Text: 'SGLT2 過度回收糖＋鹽', cracks: 0, albumin: 0, sugarOut: 0,
+      desc: `
+        <h3 style="color:#B45309;margin-bottom:0.5rem;">⚡ 漂亮數字背後的陷阱！</h3>
+        <p style="margin-top:0;">血糖偏高時，近端小管 <strong>SGLT2</strong> 拼命把多餘的糖分跟鹽分一起回收，害下游的<strong>緻密斑</strong>誤以為身體缺鹽！</p>
+        <ul style="padding-left:1.2rem;margin-bottom:0;">
+          <li><strong>進水管過度擴張：</strong>煞車被放開，大量血流猛灌進腎絲球，內部水壓飆升。</li>
+          <li><strong>警訊數字：</strong>抽血 eGFR 反而衝高到 <strong>125–140 以上</strong>！別太快開心，這群人未來腎病惡化風險高出約 2–5 倍，是最佳的早期減壓時機。</li>
+        </ul>`
+    },
+    {
+      title: '3. 中期濾網受損：蛋白尿漏出與慢性發炎',
+      badge: '🔴 高壓破損（漏蛋白中）',
+      badgeBg: '#FDECE8', badgeStroke: '#DC2626', badgeColor: '#991B1B',
+      affWidth: 21, effWidth: 8, glomFill: '#F7B7AC', glomStroke: '#991B1B',
+      maculaFill: '#B91C1C', fbStroke: '#B91C1C', fbText: '長期高壓＋發炎纖維化',
+      sglt2Text: '濾網受損・白蛋白外漏', cracks: 1, albumin: 1, sugarOut: 0,
+      desc: `
+        <h3 style="color:#991B1B;margin-bottom:0.5rem;">🚨 濾網撐出裂縫，營養開始漏失</h3>
+        <p style="margin-top:0;">腎絲球長期承受高水壓、高血糖與慢性發炎，細密的濾網逐漸變厚、破裂甚至結疤（纖維化）。</p>
+        <ul style="padding-left:1.2rem;margin-bottom:0;">
+          <li><strong>微量→明顯蛋白尿：</strong>白蛋白從裂縫漏進尿液（UACR 超過 30 甚至 300 mg/g）。</li>
+          <li><strong>關鍵意義：</strong>尿蛋白不只是結果，本身也會進一步刺激腎小管發炎，加速腎功能下滑。</li>
+        </ul>`
+    },
+    {
+      title: '4. 護腎藥物介入：進水管踩煞車 ＋ 出水管放水閥',
+      badge: '💚 減壓成功（長遠保護）',
+      badgeBg: '#E8F5EE', badgeStroke: '#3D7A5A', badgeColor: '#1F5736',
+      affWidth: 13, effWidth: 15, glomFill: '#E3F3EA', glomStroke: '#3D7A5A',
+      maculaFill: '#2E7D54', fbStroke: '#2E7D54', fbText: '重啟煞車・壓力下降！',
+      sglt2Text: 'SGLT2i 阻斷過度回收', cracks: 0.25, albumin: 0.2, sugarOut: 1,
+      desc: `
+        <h3 style="color:#1F5736;margin-bottom:0.5rem;">🛡️ 雙管齊下幫腎臟卸下重擔</h3>
+        <p style="margin-top:0;">現代護腎藥物直接針對病因幫腎絲球「降溫減壓」：</p>
+        <ul style="padding-left:1.2rem;margin-bottom:0;">
+          <li><strong>SGLT2 抑制劑（排糖藥）：</strong>讓糖跟鹽回到緻密斑，<strong>重新踩下進水管煞車</strong>。</li>
+          <li><strong>RAS 抑制劑（ACEi/ARB）：</strong>溫和<strong>放鬆出球小動脈（出水管）</strong>，幫內部洩壓。</li>
+          <li><strong>安心提醒：</strong>剛用藥時 eGFR 小幅下降通常是「降壓成功」的正常現象，千萬別自行停藥！</li>
+        </ul>`
+    }
+  ];
+
+  function setNephronStage(idx, btn) {
+    document.querySelectorAll('.stage-btn').forEach(b => b.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+    const st = nephronStages[idx];
+    document.getElementById('afferentPath').setAttribute('stroke-width', st.affWidth);
+    document.getElementById('efferentPath').setAttribute('stroke-width', st.effWidth);
+    document.getElementById('glomBg').setAttribute('fill', st.glomFill);
+    document.getElementById('glomBg').setAttribute('stroke', st.glomStroke);
+    document.getElementById('maculaBox').setAttribute('fill', st.maculaFill);
+    document.getElementById('feedbackArrow').setAttribute('stroke', st.fbStroke);
+    document.getElementById('feedbackLabel').textContent = st.fbText;
+    document.getElementById('feedbackLabel').setAttribute('fill', st.fbStroke);
+    document.getElementById('sglt2Label').textContent = st.sglt2Text;
+    document.getElementById('filterCracks').setAttribute('opacity', st.cracks);
+    document.getElementById('albuminDots').setAttribute('opacity', st.albumin);
+    document.getElementById('sugarOut').setAttribute('opacity', st.sugarOut);
+
+    const pb = document.getElementById('pressureBadgeBg');
+    pb.setAttribute('fill', st.badgeBg);
+    pb.setAttribute('stroke', st.badgeStroke);
+    const pv = document.getElementById('pressureBadgeVal');
+    pv.textContent = st.badge;
+    pv.setAttribute('fill', st.badgeColor);
+
+    document.getElementById('nephronDescBox').innerHTML = st.desc;
+  }
+
+  // ==================== Section 3: Diagnosis & KDIGO Heatmap ====================
+  let diagState = { egfr: 68, uacr: 125, g: 'G2', a: 'A2', riskLabel: '中風險' };
+
+  function applyDiagPreset(egfr, uacr) {
+    document.getElementById('egfrSlider').value = egfr;
+    document.getElementById('uacrSlider').value = uacr;
+    updateDiagnosis();
+  }
+
+  function updateDiagnosis() {
+    const egfr = Number(document.getElementById('egfrSlider').value);
+    const uacr = Number(document.getElementById('uacrSlider').value);
+    document.getElementById('egfrValText').textContent = egfr;
+    document.getElementById('uacrValText').textContent = uacr;
+
+    // Determine G stage
+    let g = 'G1';
+    if (egfr < 15) g = 'G5';
+    else if (egfr < 30) g = 'G4';
+    else if (egfr < 45) g = 'G3b';
+    else if (egfr < 60) g = 'G3a';
+    else if (egfr < 90) g = 'G2';
+
+    // Determine A stage
+    let a = 'A1', aDesc = 'A1 正常無明顯漏蛋';
+    if (uacr > 300) { a = 'A3'; aDesc = 'A3 明顯蛋白尿'; }
+    else if (uacr >= 30) { a = 'A2'; aDesc = 'A2 微量白蛋白尿'; }
+
+    // Rotate eGFR needle (-85 deg to +85 deg)
+    const angle = -85 + (Math.min(150, Math.max(5, egfr)) - 5) / 145 * 170;
+    document.getElementById('egfrNeedle').setAttribute('transform', `rotate(${angle.toFixed(1)}, 110, 115)`);
+    document.getElementById('egfrStageSvg').textContent = g + (egfr > 125 ? ' (偏高!)' : ' 期');
+
+    // Update UACR Filter Visual
+    const mesh = document.getElementById('meshLine');
+    const leakGroup = document.getElementById('uacrLeakGroup');
+    let dotsHtml = '';
+    if (a === 'A1') {
+      mesh.setAttribute('stroke', '#3D7A5A');
+      mesh.setAttribute('stroke-dasharray', '18 2');
+      dotsHtml = '<circle cx="110" cy="86" r="3" fill="#3D7A5A" opacity="0.45"/>';
+    } else if (a === 'A2') {
+      mesh.setAttribute('stroke', '#D97706');
+      mesh.setAttribute('stroke-dasharray', '10 6');
+      [55, 95, 130, 165].forEach((x, i) => {
+        dotsHtml += `<circle cx="${x}" cy="${82 + (i%2)*10}" r="4.5" fill="#D97706"/>`;
+      });
+    } else {
+      mesh.setAttribute('stroke', '#DC2626');
+      mesh.setAttribute('stroke-dasharray', '6 10');
+      [42, 66, 90, 112, 136, 158, 178, 78, 146].forEach((x, i) => {
+        dotsHtml += `<circle cx="${x}" cy="${79 + (i%3)*8}" r="5" fill="#DC2626"/>`;
+      });
+    }
+    leakGroup.innerHTML = dotsHtml;
+    document.getElementById('uacrStageSvg').textContent = aDesc;
+
+    // Highlight KDIGO cell
+    let riskText = '低風險';
+    let riskClass = 'safe';
+    document.querySelectorAll('.kdigo-cell').forEach(cell => {
+      const match = (cell.dataset.g === g && cell.dataset.a === a);
+      cell.classList.toggle('current', match);
+      if (match) {
+        if (cell.classList.contains('risk-low')) { riskText = '低風險（綠色）'; riskClass = 'safe'; }
+        else if (cell.classList.contains('risk-mod')) { riskText = '中風險（黃色）'; riskClass = ''; }
+        else if (cell.classList.contains('risk-high')) { riskText = '高風險（橘色）'; riskClass = 'danger'; }
+        else { riskText = '極高風險（紅色）'; riskClass = 'danger'; }
+      }
+    });
+
+    const alertBox = document.getElementById('diagAlertBox');
+    alertBox.className = 'callout ' + riskClass;
+
+    let extraMsg = '';
+    if (egfr > 125) {
+      extraMsg = '<br><strong style="color:#B45309;">⚡ 特別提醒（過度過濾警訊）：</strong>eGFR 超過 125 在糖友身上不一定是「超級健康」，反而可能是腎絲球超速運轉、水壓上升的早期訊號！建議確實追蹤 UACR 並與醫師討論護腎策略。';
+    } else if (a === 'A2') {
+      extraMsg = '<br><strong>💡 黃金逆轉期：</strong>微量白蛋白尿（30–300 mg/g）若及早把血糖、血壓控制好並搭配護腎藥物，非常有機會穩定甚至減少漏蛋白！';
+    } else if (g === 'G4' || g === 'G5') {
+      extraMsg = '<br><strong>🏥 團隊共照：</strong>目前屬於需要密切保護的階段，建議加入院內「慢性腎臟病共照網」，由腎臟科醫師、衛教師與營養師共同守護。';
+    }
+
+    alertBox.innerHTML = `<strong>判讀結果：${g} 期 ＋ ${aDesc} → KDIGO ${riskText}</strong>${extraMsg}`;
+
+    diagState = { egfr, uacr, g, a: aDesc, riskLabel: riskText };
+    syncHandout();
+  }
+
+  // ==================== Section 4: Four Pillars & Nutrition ====================
+  const pillarData = [
+    {
+      title: '第一支柱｜穩固地基：控糖、控血壓、控血脂與生活習慣',
+      metaphor: '先把會傷腎的源頭火勢撲滅，所有護腎藥才發揮得出最大威力！',
+      points: [
+        '<strong>血糖目標：</strong>多數糖友糖化血色素 (HbA1c) 目標約 &lt; 7.0%（年長或易低血糖者可與醫師討論個別放寬，避免低血糖）。',
+        '<strong>血壓目標：</strong>居家量測血壓規律記錄，多數腎病糖友建議維持在 <strong>&lt; 130/80 mmHg</strong>（依耐受度調整）。',
+        '<strong>血脂與戒菸：</strong>穩定膽固醇保護血管（常搭配 Statin 類藥物）；<strong>戒菸</strong>是最省錢也極有效的護腎行動。'
+      ]
+    },
+    {
+      title: '第二支柱｜血管減壓藥：RAS 抑制劑 (ACEi / ARB)',
+      metaphor: '溫和放鬆腎絲球的「出水管（出球小動脈）」，直接幫內部洩壓、減少蛋白尿！',
+      points: [
+        '<strong>不只是降血壓藥：</strong>即使血壓沒有很高，只要有蛋白尿，醫師也常開立這類藥物專門用來保護腎臟濾網。',
+        '<strong>常見注意事項：</strong>開始用藥或調整劑量後，醫師會安排抽血追蹤肌酸酐與血鉀；若出現乾咳（常見於 ACEi）可回診討論更換。',
+        '<strong>切勿併用兩類：</strong>ACEi 與 ARB 不會同時疊加使用，也不可自行加倍劑量。'
+      ]
+    },
+    {
+      title: '第三支柱｜排糖護腎藥：SGLT2 抑制劑',
+      metaphor: '把多餘糖分與鹽分從尿液排出，重新啟動「緻密斑煞車」，幫過勞的腎臟降速減壓，同時保護心臟！',
+      points: [
+        '<strong>⭐ 最重要的預防針：</strong>剛開始吃的前幾週，抽血 <strong>eGFR 小幅下降通常是「暫時的減壓成功」</strong>，代表腎絲球不再超速！千萬別看到紅字就自己停藥，長期來看它能大幅延緩洗腎。',
+        '<strong>日常保養：</strong>因尿液含糖分，請<strong>補足水分、如廁後保持乾爽清潔</strong>，大幅降低泌尿道或生殖道感染機率。',
+        '<strong>記得生病日規則：</strong>劇烈吐瀉、發燒吃不下或手術前，請先詢問醫師是否暫停。'
+      ]
+    },
+    {
+      title: '第四支柱｜進階防護網：新型非類固醇 MRA (nsMRA) ＆ GLP-1 受體促效劑',
+      metaphor: '對於吃過基礎護腎藥、卻仍有蛋白尿或高心腎風險的病友，再補上一層「抗發炎、抗結疤」與心腎雙重防護！',
+      points: [
+        '<strong>新型非類固醇 MRA (如 Finerenone)：</strong>針對腎臟慢性發炎與纖維化作用，進一步減少蛋白尿並保護心血管（使用期間需定期抽血追蹤血鉀）。',
+        '<strong>GLP-1 受體促效劑：</strong>除了穩定血糖與協助體重管理，大型臨床研究也證實能顯著降低腎臟惡化與心血管事件風險。',
+        '<strong>個別評估：</strong>以上藥物之適用時機、健保給付或自費條件，請與主治醫師依最新腎功能與蛋白尿數據討論。'
+      ]
+    }
+  ];
+
+  function selectPillar(idx, btn) {
+    document.querySelectorAll('.pillar-btn').forEach(b => b.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+    const p = pillarData[idx];
+    document.getElementById('pillarDetailBox').innerHTML = `
+      <h3 style="color:var(--primary-dark);margin-bottom:0.4rem;">${p.title}</h3>
+      <p style="font-weight:700;color:#544136;margin-top:0;">💡 白話比喻：${p.metaphor}</p>
+      <ul style="margin-bottom:0;padding-left:1.25rem;">
+        ${p.points.map(pt => `<li style="margin-bottom:0.35rem;">${pt}</li>`).join('')}
+      </ul>`;
+  }
+
+  let nutriState = { stageName: '中晚期 CKD 3–5 期（未洗腎）', calStr: '1,800 kcal', proStr: '36–48 g' };
+
+  function updateNutrition() {
+    let w = parseFloat(document.getElementById('nutriWeight').value);
+    if (isNaN(w) || w < 30) w = 30;
+    if (w > 140) w = 140;
+
+    const stage = document.getElementById('nutriStage').value;
+    const kStatus = document.getElementById('nutriK').value;
+
+    let calLow, calHigh, proLow, proHigh, stageLabel, kpTitle, kpSub, alertHtml, alertType = '';
+
+    if (stage === 'early') {
+      calLow = Math.round(w * 25); calHigh = Math.round(w * 30);
+      proLow = Math.round(w * 0.8); proHigh = Math.round(w * 1.0);
+      stageLabel = '早期 CKD 1–2 期（未洗腎）';
+      kpTitle = '原型食物為主';
+      kpSub = kStatus === 'high' ? '血鉀偏高：需限鉀＋燙菜去湯' : '血鉀正常：天天適量蔬果';
+      alertType = 'safe';
+      alertHtml = '<strong>🟢 早期飲食核心：</strong>不需要極端限制蛋白質！重點是<strong>「蛋白質適量不過量、先減鹽減湯、少碰加工食品」</strong>，同時兼顧穩定血糖。';
+    } else if (stage === 'late') {
+      calLow = Math.round(w * 30); calHigh = Math.round(w * 35);
+      proLow = Math.round(w * 0.6); proHigh = Math.round(w * 0.8);
+      stageLabel = '中晚期 CKD 3–5 期（未洗腎）';
+      kpTitle = '控磷 800–1000 mg';
+      kpSub = kStatus === 'high' ? '血鉀偏高：限鉀 &lt;2000mg、燙青菜瀝湯' : '少加工高磷品・依抽血調整鉀';
+      alertType = '';
+      alertHtml = '<strong>🟡 中晚期關鍵（未洗腎）：</strong>採適度低蛋白飲食（部分嚴格個案在營養師監控下可至 0.55–0.6 g/kg，或搭配酮酸胺基酸），但<strong>熱量一定要吃夠</strong>！若吃太少變瘦、肌肉流失（肌少症），反而傷身。';
+    } else if (stage === 'hd') {
+      calLow = Math.round(w * 30); calHigh = Math.round(w * 35);
+      proLow = Math.round(w * 1.0); proHigh = Math.round(w * 1.2);
+      stageLabel = '維持性血液透析（洗腎 HD）';
+      kpTitle = '嚴控高磷・留意水分';
+      kpSub = '磷結合劑務必「隨餐咬碎」服用';
+      alertType = 'danger';
+      alertHtml = '<strong>🔄 重要觀念大翻轉（進入血液透析）：</strong>洗腎過程會流失胺基酸，此時<strong>絕對不能再吃低蛋白飲食！</strong>要立刻切換為<strong>高蛋白飲食（至少一半來自蛋豆魚肉等高生物價蛋白）</strong>，並注意兩次洗腎間體重增加不超過乾體重 5%。';
+    } else {
+      calLow = Math.round(w * 30); calHigh = Math.round(w * 35);
+      proLow = Math.round(w * 1.2); proHigh = Math.round(w * 1.3);
+      stageLabel = '腹膜透析（洗肚子 PD）';
+      kpTitle = '高蛋白・留意透析液熱量';
+      kpSub = kStatus === 'high' ? '血鉀高仍須限制高鉀食物' : '腹膜透析通常較不易高血鉀';
+      alertType = 'danger';
+      alertHtml = '<strong>🔄 腹膜透析特別提醒：</strong>每天會經腹膜流失較多蛋白質，<strong>需比一般人吃更多優質蛋白質 (1.2–1.3 g/kg)</strong>！另外，透析液中的葡萄糖每天會額外吸收約 <strong>300–500 大卡熱量</strong>，計算飲食總熱量時須由營養師協助扣除，避免發胖或血糖飆升。';
+    }
+
+    const portionsLow = (proLow / 7).toFixed(1);
+    const portionsHigh = (proHigh / 7).toFixed(1);
+
+    document.getElementById('resCal').textContent = `${calLow.toLocaleString()}–${calHigh.toLocaleString()} kcal`;
+    document.getElementById('resCalSub').textContent = stage === 'pd' ? '含透析液吸收熱量（須個別扣除）' : '熱量足夠才不會消耗肌肉';
+    document.getElementById('resPro').textContent = `${proLow}–${proHigh} g`;
+    document.getElementById('resProSub').textContent = `約 ${portionsLow}–${portionsHigh} 份蛋豆魚肉（1顆蛋≈1份≈7g）`;
+    document.getElementById('resKP').textContent = kpTitle;
+    document.getElementById('resKPSub').innerHTML = kpSub;
+
+    const box = document.getElementById('nutriStageAlert');
+    box.className = 'callout ' + alertType;
+    box.innerHTML = alertHtml;
+
+    nutriState = {
+      stageName: stageLabel,
+      calStr: `${calLow.toLocaleString()}–${calHigh.toLocaleString()} kcal`,
+      proStr: `${proLow}–${proHigh} g`
+    };
+    syncHandout();
+  }
+
+  // ==================== Section 5: 10-Year Prognosis SVG Simulator ====================
+  function updatePrognosisChart() {
+    const startEgfr = Number(document.getElementById('startEgfrSlider').value);
+    document.getElementById('startEgfrVal').textContent = startEgfr;
+
+    const useBase = document.getElementById('chkBase').checked;
+    const useMeds = document.getElementById('chkMeds').checked;
+    const useDiet = document.getElementById('chkDiet').checked;
+
+    // Illustrative educational annual eGFR decline slopes (mL/min/1.73m2/yr)
+    const untreatedSlope = 6.2; // Uncontrolled DKD with proteinuria
+    let activeSlope = untreatedSlope;
+    if (useBase) activeSlope -= 2.2;
+    if (useMeds) activeSlope -= 2.0;
+    if (useDiet) activeSlope -= 0.9;
+    activeSlope = Math.max(1.0, activeSlope);
+
+    // Chart coordinates
+    const W = 500, H = 300;
+    const padL = 52, padR = 24, padT = 26, padB = 46;
+    const plotW = W - padL - padR;
+    const plotH = H - padT - padB;
+    const maxY = 100;
+
+    const xOf = yr => padL + (yr / 10) * plotW;
+    const yOf = val => padT + ((maxY - Math.max(0, Math.min(maxY, val))) / maxY) * plotH;
+
+    let untPoints = [], actPoints = [];
+    for (let yr = 0; yr <= 10; yr++) {
+      const uVal = Math.max(5, startEgfr - untreatedSlope * yr);
+      // Small initial dip illustration if SGLT2i/RASi selected (e.g., -3 in yr 0.25, then flat slope)
+      let aVal;
+      if (yr === 0) aVal = startEgfr;
+      else {
+        const dip = useMeds ? 2.5 : 0;
+        aVal = Math.max(5, startEgfr - dip - activeSlope * yr);
+      }
+      untPoints.push({ yr, val: uVal });
+      actPoints.push({ yr, val: aVal });
+    }
+
+    const toPath = pts => pts.map((p, i) => `${i===0?'M':'L'}${xOf(p.yr).toFixed(1)},${yOf(p.val).toFixed(1)}`).join(' ');
+
+    const y15 = yOf(15);
+    const svg = document.getElementById('progChart');
+    svg.innerHTML = `
+      <rect width="${W}" height="${H}" fill="#FFFDF9" rx="12"/>
+      <!-- Dialysis zone (<15) -->
+      <rect x="${padL}" y="${y15}" width="${plotW}" height="${padT + plotH - y15}" fill="#FDECE8"/>
+      <line x1="${padL}" y1="${y15}" x2="${W-padR}" y2="${y15}" stroke="#D95D48" stroke-width="1.5" stroke-dasharray="5 4"/>
+      <text x="${W-padR-6}" y="${y15-5}" text-anchor="end" font-size="10.5" font-weight="800" fill="#B91C1C">eGFR 15（需評估透析門檻）</text>
+
+      <!-- Horizontal grid -->
+      ${[0,20,40,60,80,100].map(v => `
+        <line x1="${padL}" y1="${yOf(v)}" x2="${W-padR}" y2="${yOf(v)}" stroke="#ECE2D5" stroke-width="1"/>
+        <text x="${padL-8}" y="${yOf(v)+4}" text-anchor="end" font-size="10.5" fill="#665851">${v}</text>
+      `).join('')}
+
+      <!-- X-axis labels -->
+      ${[0,2,4,6,8,10].map(yr => `
+        <text x="${xOf(yr)}" y="${H-22}" text-anchor="middle" font-size="11" fill="#665851">第${yr}年</text>
+      `).join('')}
+      <text x="${padL + plotW/2}" y="${H-5}" text-anchor="middle" font-size="11" font-weight="700" fill="#544136">追蹤時間（年）</text>
+      <text x="15" y="${padT + plotH/2}" text-anchor="middle" font-size="11" font-weight="700" fill="#544136" transform="rotate(-90, 15, ${padT + plotH/2})">eGFR (mL/min)</text>
+
+      <!-- Shaded benefit area -->
+      <path d="${toPath(actPoints)} L${xOf(10)},${yOf(untPoints[10].val)} ${untPoints.slice().reverse().map(p => `L${xOf(p.yr).toFixed(1)},${yOf(p.val).toFixed(1)}`).join(' ')} Z" fill="#3D7A5A" opacity="0.14"/>
+
+      <!-- Untreated curve -->
+      <path d="${toPath(untPoints)}" fill="none" stroke="#D95D48" stroke-width="3" stroke-dasharray="6 4"/>
+      <circle cx="${xOf(10)}" cy="${yOf(untPoints[10].val)}" r="5" fill="#D95D48"/>
+      <text x="${xOf(10)-8}" y="${yOf(untPoints[10].val)-8}" text-anchor="end" font-size="11" font-weight="800" fill="#B91C1C">放任不管：${Math.round(untPoints[10].val)}</text>
+
+      <!-- Active curve -->
+      <path d="${toPath(actPoints)}" fill="none" stroke="#3D7A5A" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="${xOf(10)}" cy="${yOf(actPoints[10].val)}" r="5.5" fill="#3D7A5A"/>
+      <text x="${xOf(10)-8}" y="${yOf(actPoints[10].val)-10}" text-anchor="end" font-size="12" font-weight="800" fill="#1F5736">積極護腎：${Math.round(actPoints[10].val)}</text>
+
+      <!-- Legend -->
+      <line x1="${padL+8}" y1="14" x2="${padL+28}" y2="14" stroke="#3D7A5A" stroke-width="4"/>
+      <text x="${padL+34}" y="18" font-size="11" font-weight="700" fill="#1F5736">目前選擇的護腎方案</text>
+      <line x1="${padL+165}" y1="14" x2="${padL+185}" y2="14" stroke="#D95D48" stroke-width="3" stroke-dasharray="5 3"/>
+      <text x="${padL+191}" y="18" font-size="11" font-weight="700" fill="#B91C1C">放任未控制對照</text>
+    `;
+
+    const yr10Act = Math.round(actPoints[10].val);
+    const yr10Unt = Math.round(untPoints[10].val);
+    const diff = Math.max(0, yr10Act - yr10Unt);
+    const yearsTo15Unt = Math.max(0, (startEgfr - 15) / untreatedSlope);
+    const yearsTo15Act = Math.max(0, (startEgfr - (useMeds ? 2.5 : 0) - 15) / activeSlope);
+    const extraYears = Math.max(0, yearsTo15Act - yearsTo15Unt).toFixed(1);
+
+    const summary = document.getElementById('progSummaryBox');
+    if (!useBase && !useMeds && !useDiet) {
+      summary.className = 'callout danger';
+      summary.innerHTML = `<strong>⚠️ 未採取護腎介入：</strong>若血糖血壓持續失控，10 年後 eGFR 預估可能掉至 <strong>${yr10Unt} mL/min</strong>。請試著勾選上方護腎支柱看看差別！`;
+    } else {
+      summary.className = 'callout safe';
+      summary.innerHTML = `<strong>🌟 護腎行動的具體收穫：</strong>10 年後可望多保留約 <strong>+${diff} mL/min</strong> 的腎功能（推估遠離透析門檻可多爭取約 <strong>${extraYears} 年</strong>以上的健康腎臟時間）！越早開始，省下越多。`;
+    }
+  }
+
+  // ==================== Handout Sync & Print ====================
+  function syncHandout() {
+    document.getElementById('hoEgfr').textContent = diagState.egfr + ' mL/min';
+    document.getElementById('hoG').textContent = diagState.g + ' 期';
+    document.getElementById('hoUacr').textContent = diagState.uacr + ' mg/g';
+    document.getElementById('hoA').textContent = diagState.a;
+    document.getElementById('hoRisk').textContent = diagState.riskLabel;
+
+    document.getElementById('hoStage').textContent = nutriState.stageName;
+    document.getElementById('hoCalPro').textContent = `${nutriState.calStr} ／ ${nutriState.proStr}`;
+
+    const clinic = document.getElementById('clinicNameInput').value.trim();
+    document.getElementById('printClinicDisplay').textContent = clinic || '糖尿病暨腎臟病共同照護團隊衛教專用';
+
+    const nextV = document.getElementById('nextVisitInput').value.trim();
+    document.getElementById('hoNextVisit').textContent = nextV || '（未填寫，回診記得驗抽血＋驗尿）';
+  }
+
+  function toggleCheck(label) {
+    setTimeout(() => {
+      const cb = label.querySelector('input');
+      label.classList.toggle('done', cb.checked);
+    }, 0);
+  }
+
+  function printHandout() {
+    const today = new Date();
+    document.getElementById('printDate').textContent =
+      `${today.getFullYear()}/${String(today.getMonth()+1).padStart(2,'0')}/${String(today.getDate()).padStart(2,'0')}`;
+    syncHandout();
+    goToSection(5);
+    setTimeout(() => window.print(), 250);
+  }
+
+  function syncToggleClasses() {
+    document.querySelectorAll('.toggle-item').forEach(lbl => {
+      const cb = lbl.querySelector('input[type="checkbox"]');
+      if (cb) lbl.classList.toggle('checked', cb.checked);
+    });
+  }
+
+  // Initialize all interactive modules (safe even if script runs after DOMContentLoaded)
+  function initApp() {
+    const jsBanner = document.getElementById('jsCheckBanner');
+    if (jsBanner) jsBanner.style.display = 'none';
+    setNephronStage(0, document.querySelector('.stage-btn'));
+    updateDiagnosis();
+    selectPillar(0, document.querySelector('.pillar-btn'));
+    updateNutrition();
+    syncToggleClasses();
+    updatePrognosisChart();
+    updateTimerUI();
+  }
+
+  if (document.readyState === 'loading') {
+    window.addEventListener('DOMContentLoaded', initApp);
+  } else {
+    initApp();
+  }
+</script>
+</body>
+</html>
