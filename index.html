@@ -653,6 +653,20 @@
   .nutri-metric .val { font-size: 1.35rem; font-weight: 800; color: var(--primary-dark); margin: 0.15rem 0; }
   .nutri-metric .sub { font-size: 0.82rem; color: var(--text-main); }
 
+  /* Phosphate binder guide */
+  .binder-card { border: 1.5px solid; border-radius: 14px; padding: 0.9rem 1rem; }
+  .binder-card svg { width: 100%; max-width: 230px; height: auto; display: block; margin: 0.3rem auto; }
+  .binder-card h4 { margin: 0 0 0.1rem; font-size: 1.05rem; }
+  .binder-card small { color: var(--text-muted); }
+  .binder-card p { margin: 0.4rem 0 0; font-size: 0.94rem; }
+  .binder-tag { display: inline-block; padding: 0.2rem 0.7rem; border-radius: 999px; color: #fff; font-size: 0.88rem; font-weight: 800; }
+  .binder-chew { background: #FDF2F0; border-color: #F2BEB5; }
+  .binder-chew .binder-tag { background: #A63320; }
+  .binder-whole { background: #F0FAF4; border-color: #B6DEC6; }
+  .binder-whole .binder-tag { background: var(--sage); }
+  .binder-mix { background: #FFFBEB; border-color: #F4DA8E; }
+  .binder-mix .binder-tag { background: #92400E; }
+
   /* Prognosis toggles */
   .toggle-list {
     display: flex;
@@ -1493,6 +1507,57 @@
       </div>
     </div>
 
+    <!-- Part C: Phosphate Binder Illustrated Guide -->
+    <div class="card" id="binderGuide">
+      <div class="card-title">💊 磷結合劑圖解：咬碎、整粒吞，還是泡水喝？</div>
+      <p style="margin-top:0;color:var(--text-muted);">磷結合劑要<strong>跟著正餐一起吃</strong>，才能抓住食物裡的磷。但每種藥的吃法不同，請先對照藥袋上的藥名：</p>
+      <div class="grid-3">
+        <div class="binder-card binder-chew">
+          <span class="binder-tag">🦷 要咬碎</span>
+          <svg viewBox="0 0 200 110" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="咀嚼錠咬碎示意圖"><ellipse cx="48" cy="62" rx="31" ry="21" fill="#B9A68F"/><ellipse cx="48" cy="54" rx="31" ry="21" fill="#fff" stroke="#B9A68F" stroke-width="2"/><path d="M88 55 H112 M104 47 L112 55 L104 63" fill="none" stroke="#D95D48" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><g fill="#fff" stroke="#B9A68F" stroke-width="2" stroke-linejoin="round"><path d="M126 36 L148 30 L152 48 L134 54 Z"/><path d="M158 34 L178 42 L172 58 L157 51 Z"/><path d="M130 62 L148 57 L154 74 L136 80 Z"/><path d="M161 64 L177 66 L172 81 L160 78 Z"/></g></svg>
+          <h4>碳酸鑭咀嚼錠</h4>
+          <small>例：福斯利諾 Fosrenol</small>
+          <p>必須完全咬碎或先壓碎，<strong>不可整粒吞</strong>。</p>
+        </div>
+        <div class="binder-card binder-chew">
+          <span class="binder-tag">🦷 多為咬碎</span>
+          <svg viewBox="0 0 200 110" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="碳酸鈣錠咬碎示意圖"><ellipse cx="48" cy="62" rx="31" ry="21" fill="#CFA196"/><ellipse cx="48" cy="54" rx="31" ry="21" fill="#FBE9E4" stroke="#CFA196" stroke-width="2"/><path d="M88 55 H112 M104 47 L112 55 L104 63" fill="none" stroke="#D95D48" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><g fill="#FBE9E4" stroke="#CFA196" stroke-width="2" stroke-linejoin="round"><path d="M126 36 L148 30 L152 48 L134 54 Z"/><path d="M158 34 L178 42 L172 58 L157 51 Z"/><path d="M130 62 L148 57 L154 74 L136 80 Z"/><path d="M161 64 L177 66 L172 81 L160 78 Z"/></g></svg>
+          <h4>碳酸鈣</h4>
+          <small>鈣片類</small>
+          <p>咀嚼錠請咬碎；其他劑型<strong>依藥袋標示</strong>。</p>
+        </div>
+        <div class="binder-card binder-whole">
+          <span class="binder-tag">💧 整粒吞</span>
+          <svg viewBox="0 0 200 110" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="膜衣錠整粒配水吞服示意圖"><rect x="14" y="40" width="68" height="32" rx="16" fill="#FFFFFF" stroke="#B9A68F" stroke-width="2.5"/><path d="M26 48 H64" stroke="#EFE6DA" stroke-width="4" stroke-linecap="round"/><path d="M88 55 H112 M104 47 L112 55 L104 63" fill="none" stroke="#3D7A5A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M130 26 L136 88 H168 L174 26 Z" fill="#fff" stroke="#8FB3C7" stroke-width="2.5"/><path d="M132 46 L136 86 H168 L172 46 Z" fill="#CFE6F1"/></svg>
+          <h4>Sevelamer 膜衣錠</h4>
+          <small>例：磷減樂 Renvela、磷寧 P-zero</small>
+          <p><strong>不可咬碎、剝半或磨粉</strong>，配水吞服。</p>
+        </div>
+        <div class="binder-card binder-whole">
+          <span class="binder-tag">💧 整粒吞</span>
+          <svg viewBox="0 0 200 110" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="膠囊整粒配水吞服示意圖"><path d="M48 40 H30 a16 16 0 0 0 0 32 H48 Z" fill="#C9793A" stroke="#8C4A1C" stroke-width="2"/><path d="M48 40 H66 a16 16 0 0 1 0 32 H48 Z" fill="#F3DCC4" stroke="#8C4A1C" stroke-width="2"/><path d="M88 55 H112 M104 47 L112 55 L104 63" fill="none" stroke="#3D7A5A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M130 26 L136 88 H168 L174 26 Z" fill="#fff" stroke="#8FB3C7" stroke-width="2.5"/><path d="M132 46 L136 86 H168 L172 46 Z" fill="#CFE6F1"/></svg>
+          <h4>檸檬酸鐵膠囊</h4>
+          <small>例：拿百磷 Nephoxil</small>
+          <p><strong>不要咀嚼或打開膠囊</strong>；勿配茶、咖啡、牛奶。糞便可能變黑。</p>
+        </div>
+        <div class="binder-card binder-whole">
+          <span class="binder-tag">💧 多為吞服</span>
+          <svg viewBox="0 0 200 110" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="醋酸鈣錠配水吞服示意圖"><circle cx="48" cy="56" r="25" fill="#FFFFFF" stroke="#B9A68F" stroke-width="2.5"/><path d="M48 33 V79" stroke="#D9CBB8" stroke-width="2.5"/><path d="M88 55 H112 M104 47 L112 55 L104 63" fill="none" stroke="#3D7A5A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M130 26 L136 88 H168 L174 26 Z" fill="#fff" stroke="#8FB3C7" stroke-width="2.5"/><path d="M132 46 L136 86 H168 L172 46 Z" fill="#CFE6F1"/></svg>
+          <h4>醋酸鈣</h4>
+          <small>鈣片類</small>
+          <p>味道較苦，通常不咀嚼；<strong>依藥袋標示</strong>服用。</p>
+        </div>
+        <div class="binder-card binder-mix">
+          <span class="binder-tag">🥄 泡水喝</span>
+          <svg viewBox="0 0 200 110" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="粉劑加水攪拌示意圖"><rect x="20" y="24" width="50" height="64" rx="4" fill="#FDF3E3" stroke="#B9A68F" stroke-width="2.5"/><path d="M20 35 H70" stroke="#B9A68F" stroke-width="2" stroke-dasharray="4 3"/><text x="45" y="66" text-anchor="middle" font-size="14" font-weight="800" fill="#8C6239">粉劑</text><path d="M88 55 H112 M104 47 L112 55 L104 63" fill="none" stroke="#D97706" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M130 26 L136 88 H168 L174 26 Z" fill="#fff" stroke="#8FB3C7" stroke-width="2.5"/><path d="M132 46 L136 86 H168 L172 46 Z" fill="#CFE6F1"/><g fill="#B9A68F"><circle cx="140" cy="58" r="2.5"/><circle cx="152" cy="66" r="2.5"/><circle cx="162" cy="56" r="2.5"/><circle cx="146" cy="76" r="2.5"/><circle cx="160" cy="76" r="2.5"/></g><path d="M168 14 L150 70" stroke="#8C6239" stroke-width="4" stroke-linecap="round"/></svg>
+          <h4>Sevelamer 粉劑</h4>
+          <small>例：磷減樂粉劑 Renvela powder</small>
+          <p>每包至少加 30 mL 水，不會溶解；<strong>喝前攪勻，30 分鐘內喝完</strong>。</p>
+        </div>
+      </div>
+      <div class="callout" style="margin-bottom:0;"><strong>📌 圖為服用方式示意，不是藥品實際外觀。</strong>請勿用圖片辨認藥品；實際用法以藥袋、仿單與藥師說明為準。沒吃正餐時是否要吃、忘記吃怎麼辦，或吞嚥困難，請先問醫師或藥師，不要自行改變吃法。</div>
+    </div>
+
     <div class="chapter-nav">
       <button class="nav-step-btn secondary" onclick="goToSection(3)">← 03 診斷分期</button>
       <button class="nav-step-btn" onclick="goToSection(5)">下一章：05 預後與行動 →</button>
@@ -1984,7 +2049,7 @@
       proLow = Math.round(w * 1.0); proHigh = Math.round(w * 1.2);
       stageLabel = '維持性血液透析（洗腎 HD）';
       kpTitle = kStatus === 'high' ? '限鉀・控磷・留意水分' : '嚴控高磷・留意水分';
-      kpSub = (kStatus === 'high' ? '血鉀偏高：須限制高鉀食物、燙青菜瀝湯，並遵醫囑追蹤血鉀。' : '') + '磷結合劑請隨餐服用，是否咬碎依藥品標示或藥師指示';
+      kpSub = (kStatus === 'high' ? '血鉀偏高：須限制高鉀食物、燙青菜瀝湯，並遵醫囑追蹤血鉀。' : '') + '磷結合劑請隨餐服用，是否咬碎依藥品標示或藥師指示（見下方圖解）';
       alertType = 'danger';
       alertHtml = '<strong>🔄 重要觀念大翻轉（進入血液透析）：</strong>洗腎過程會流失胺基酸，此時<strong>絕對不能再吃低蛋白飲食！</strong>要立刻切換為<strong>高蛋白飲食（至少一半來自蛋豆魚肉等高生物價蛋白）</strong>，並注意兩次洗腎間體重增加不超過乾體重 5%。';
     } else {
